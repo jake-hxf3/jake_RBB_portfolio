@@ -13,15 +13,14 @@
 
         ul, ol {
             height: 50%;
-            font-size: 2rem;        
+            font-size: 2rem;
         }
     }
 
 }
 
 nav {
-    @extend %fight-or-flight;
-
+    transition: 0.15s all A.$fof;
     &:not(:has(.collapsible)) {
         @extend %unhinged;
     }
