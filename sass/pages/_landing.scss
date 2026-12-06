@@ -9,8 +9,11 @@ body {
 
     p {
         font-size: 1.16rem;
-        font-weight: 350;
-        color: A.$pale-blue;
+        color: A.$paleblue;
+
+        &.text-sb {
+            color: A.$red;
+        }
     }
 }
 
