@@ -69,14 +69,18 @@ body {
     font-size: 75%;
 }
 
-.sb {
+.text-sb {
     font-weight: 500;
 }
 
-b, .b {
+b, .text-b {
     font-weight: bold;
 }
 
-i, .i {
+i, .text-i {
     font-style: italic;
+}
+
+.text-w {
+    text-wrap: pretty;
 }
