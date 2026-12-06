@@ -1,3 +1,5 @@
+@use '../abstracts' as A;
+
 .main-sect {
     width: 100%;
     height: 100dvh;
@@ -20,6 +22,25 @@
 .pad-sect {
     padding: 11% 3.6vw;
 }
+
+.underlay {
+    height: max-content;
+
+    &.sect-r {
+        background-color: A.$bg-red;
+    }
+
+    &.sect-b {
+        background-color: A.$bg-blue;
+    }
+}
+
+.overlay {
+    @include A.cutout();
+    height: 300dvh;
+}
+
+
 
 
 @media screen and (min-width: 768px) {

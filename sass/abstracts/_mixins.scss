@@ -120,6 +120,14 @@
     background-image: linear-gradient($deg, V.$bg-red $p1, V.$bg-red $p2, V.$bg-blue $p3, V.$bg-blue $p4, V.$black $p5);
 }
 
+@mixin cutout($deg: 7.80deg) {
+    $p: calc(100dvw * tan($deg) + 30px);
+    padding-block: $p;
+    overflow-y: hidden;
+    clip-path: polygon(0 0, 100% $p, 100% 100%, 0 calc(100% - $p));
+    background-color: V.$black;
+}
+
 
 
 // Extendable placeholders @extend
