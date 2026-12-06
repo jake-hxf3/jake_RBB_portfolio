@@ -60,11 +60,15 @@ body, p, h1, h2, h3, h4, h5 {
 
 
 /* ---Mobile Library Grid Styles--- */
+body {
+   min-width: 300px;
+}
 
  .grid-con { 
    display: grid;
    grid-template-columns: repeat(4, minmax(0, 1fr));
    grid-column-gap: 30px;
+   min-width: 300px;
  }
 
  .subgrid-con {
