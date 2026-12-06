@@ -11,14 +11,14 @@
     .wrapper {
         width: 100%;
         min-height: max-content;
-        align-items: start;
-        align-content: end;
+        align-items: center;
+        align-content: space-between;
         //background-color: rgba(0, 255, 255, 0.095);
     }
 }
 
 .pad-sect {
-    padding: 11% 7%;
+    padding: 11% 3.6vw;
 }
 
 
@@ -28,7 +28,7 @@
 
         .wrapper {
             width: 100%;
-            align-content: unset;
+            //align-content: unset;
         }
 }
 

@@ -45,7 +45,7 @@ h4 {
 }
 
 p {
-    line-height: 2em;
+    line-height: 24px;
 }
 
 a {
@@ -103,4 +103,10 @@ i, .text-i {
 
 .p-justify {
     text-align: justify;
+}
+
+@media screen and (min-width: 768px) {
+    p {
+        line-height: 2em;
+    }
 }

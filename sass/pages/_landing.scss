@@ -8,13 +8,24 @@ body {
 #hero {
     @include A.main-gradient();
 
+    .title-3 {
+        background-position-x: center;
+        margin-bottom: 3rem;
+    }
+
     p {
         font-size: 1.16rem;
         color: A.$paleblue;
+        margin-bottom: 1.5rem;
 
         &.text-sb {
             color: A.$red;
+            margin-bottom: 5rem;
         }
+    }
+
+    .cta {
+        min-width: 200px;
     }
 }
 
@@ -26,8 +37,21 @@ body {
 
 @media screen and (min-width: 768px) {
     #hero {
+        padding-top: 6%;
+        padding-bottom: 11%;
+
+        .title-3 {
+            background-position-x: right;
+            margin-bottom: 1rem;
+        }
+
         p.text-n {
             order: -1;
+        }
+
+        p.text-sb {
+            order: 1;
+            margin-bottom: 0;
         }
     }
 }
