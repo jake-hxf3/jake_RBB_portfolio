@@ -33,7 +33,7 @@
 }
 
 @mixin show($state: true) {
-    overflow: hidden;
+    overflow-y: hidden;
 
     @if $state {
         opacity: 1;

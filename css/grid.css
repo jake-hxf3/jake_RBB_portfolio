@@ -115,11 +115,11 @@ body {
 .col-end-5	{grid-column-end: 5;}
 
 /* Make the grid item span as large as possible if either start or end column is not specified */
-[class *= "col-start"]:not([class *= "col-end"]) {
+[class ^= "col-start"]:not([class ^= "col-end"]) {
    grid-column-end: -1;
 }
 
-[class *= "col-end"]:not([class *= "col-start"]) {
+[class ^= "col-end"]:not([class ^= "col-start"]) {
    grid-column-start: 1;
 }
 
