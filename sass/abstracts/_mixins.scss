@@ -120,12 +120,20 @@
     background-image: linear-gradient($deg, V.$bg-red $p1, V.$bg-red $p2, V.$bg-blue $p3, V.$bg-blue $p4, V.$black $p5);
 }
 
-@mixin cutout($deg: 7.80deg) {
-    $p: calc(100dvw * tan($deg) + 30px);
-    padding-block: $p;
-    overflow-y: hidden;
-    clip-path: polygon(0 0, 100% $p, 100% 100%, 0 calc(100% - $p));
+@mixin diagonal($deg: 7.80deg, $p: 1, $q: 0, $r: 1, $s: 0) {
+    $cut: calc(100dvw * tan($deg) + 30px);
     background-color: V.$black;
+
+
+    clip-path: polygon(
+        0 calc($p * $cut), 
+        100% calc($q * $cut),
+        100% calc(100% - calc($r * $cut)), 
+        0 calc(100% - calc($s * $cut))
+    );
+
+    padding-top: calc(($p + $q) * $cut);
+    padding-bottom: calc(($r + $s) * $cut);
 }
 
 
@@ -184,4 +192,9 @@
     min-height: 33px;
     min-width: 33px;
     background-size: contain;
+}
+
+section.box {
+    margin: 0;
+    height: 100%;
 }

@@ -4,10 +4,7 @@ body {
     @include A.main-gradient();
 }
 
-section.box {
-    margin: 0;
-    height: 100%;
-}
+
 
 #hero {
     @include A.main-gradient();
