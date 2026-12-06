@@ -96,6 +96,15 @@ body {
    grid-row: 1/-1;
 }
 
+.center-in {
+   display: grid;
+   place-items: center;
+}
+
+.center-out {
+   place-self: center;
+}
+
 
 .col-span-1	{grid-column: span 1;}
 .col-span-2	{grid-column: span 2;}
