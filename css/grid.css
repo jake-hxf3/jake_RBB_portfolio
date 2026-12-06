@@ -78,11 +78,15 @@ body {
 
 .full-width-grid-con {
    display: grid; 
+   min-width: 300px;
 	grid-template-columns: 1fr minmax(0, 1200px) 1fr;  
 }
 
  .center-grid-con {
+   display: grid;
+   grid-template-columns: repeat(4, minmax(0, 1fr));
    margin: 0 auto;
+   min-width: 300px;
    max-width: 1200px;
    padding-left: 15px;
    padding-right: 15px;
@@ -130,6 +134,7 @@ body {
    }
 
    .center-grid-con {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       padding-left: 16px;
       padding-right: 16px;
    }

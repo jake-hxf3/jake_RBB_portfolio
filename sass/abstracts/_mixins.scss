@@ -18,6 +18,32 @@
     height: $width;
 }
 
+
+@mixin flex(
+    $direction: row,
+    $wrap: wrap,
+    $justify: space-between,
+    $align: center) {
+
+    display: flex;
+    flex-direction: $direction;
+    flex-wrap: $wrap;
+    justify-content: $justify;
+    align-items: $align;
+}
+
+@mixin show($state: true) {
+    @if $state {
+        opacity: 1;
+        max-height: 100vh;        
+    } @else {
+        opacity: 0;
+        max-height: 0;         
+    }
+}
+
+
+
 // used for buttons
 @mixin brand-color(
         $fg-color: null,
@@ -90,16 +116,9 @@
     background-image: linear-gradient($deg, V.$bg-red $p1, V.$bg-red $p2, V.$bg-blue $p3, V.$bg-blue $p4, V.$black $p5);
 }
 
-@mixin show($state: true) {
-    @if $state {
-        opacity: 1;
-        max-height: 100vh;        
-    } @else {
-        opacity: 0;
-        max-height: 0;         
-    }
-}
 
+
+// Extendable placeholders @extend
 %abs-position {
     position: absolute;
     inset: 0;
@@ -114,10 +133,7 @@
 %horizontal-list {
   @extend %reset-list;
 
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
+  @include flex(row, wrap, center, center);
 
   a {
     text-decoration: none;
