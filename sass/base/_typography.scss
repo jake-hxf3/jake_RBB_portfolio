@@ -7,8 +7,30 @@ html {
 
 h2 {
     font-size: 3rem;
+    font-style: italic;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
     color: A.$red;
+
+    span{
+        display: block;
+
+        &:first-child {
+            font-size: 1.5rem;
+            font-style: normal;
+            text-transform: none;
+            margin-top: 0.5rem;
+            line-height: 1.06em;
+            font-weight: 300;
+        }
+
+        &:last-child {
+            margin-left: 5rem;
+        }
+    }
 }
+
+
 
 h3 {
     font-size: 2rem;
