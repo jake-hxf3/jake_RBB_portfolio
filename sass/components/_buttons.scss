@@ -1,9 +1,9 @@
 @use '../abstracts' as A;
 @use 'sass:color';
 
-button, [class*="button"] {
+button, [class*="btn"] {
     display: block;
-    padding: 15px;
+    padding: 1.1rem;
     text-align: center;
     font-family: A.$main-font;
     font-weight: 500;
@@ -12,7 +12,25 @@ button, [class*="button"] {
     border: none;
     cursor: pointer;
 
-    @include A.brand-color(#fff, A.$red);
+    @include A.brand-color(#fff, A.$b-red);
     transition-duration: 0.5s;
 }
 
+.cta {
+    text-transform: uppercase;
+    padding: 5% 7.5%;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.btn-black {
+    @include A.brand-color(#fff, A.$black);
+}
+
+.btn-blue {
+    @include A.brand-color(#fff, A.$b-blue);
+}
+
+.btn-orange {
+    @include A.brand-color(#000, A.$b-orange, #000, A.$red, #000, A.$darkred);
+}

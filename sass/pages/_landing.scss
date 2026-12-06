@@ -2,6 +2,7 @@
 
 body {
     background-color: A.$bg-blue;
+    min-width: max-content;
 }
 
 #hero {
@@ -17,22 +18,16 @@ body {
     }
 }
 
-.rift-3 {
-    background-image: url(../images/3-stroke.svg);
-    background-repeat: no-repeat;
-    aspect-ratio: 1/1;
-}
-
-.title-3 {
-    background-image: url(../images/jacob-text-3.svg);
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position-x: right;
-    aspect-ratio: 792/425;
+@media screen and (min-width: 320px) { 
+   body {
+      min-width: 320px;
+   }
 }
 
 @media screen and (min-width: 768px) {
-    .rift-3 {
-        order: -1;
+    #hero {
+        p.text-n {
+            order: -1;
+        }
     }
 }

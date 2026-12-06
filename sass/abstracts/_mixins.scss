@@ -50,54 +50,54 @@
 
 // used for buttons
 @mixin brand-color(
-        $fg-color: null,
-        $bg-color: null,
-        $hover-color: null,
-        $hover-bg-color: null,
-        $active-color: null,
-        $active-bg-color: null,
+        $fg: null,
+        $bg: null,
+        $hover: null,
+        $hover-bg: null,
+        $active: null,
+        $active-bg: null,
         $lum: 20%,
 ) 
 {
-    @if $bg-color {
-        background-color: $bg-color;
-        @if not $hover-bg-color {
-            $hover-bg-color: color.scale(
-                $color: $bg-color, 
+    @if $bg {
+        background-color: $bg;
+        @if not $hover-bg {
+            $hover-bg: color.scale(
+                $color: $bg, 
                 $lightness: $lum
             );            
         }
-        @if not $active-bg-color {
-            $active-bg-color: color.scale(
-                $color: $bg-color, 
+        @if not $active-bg {
+            $active-bg: color.scale(
+                $color: $bg, 
                 $lightness: calc(-1 * $lum)
             );            
         }
     } @else {
         background-color: transparent;
-        $hover-bg-color: transparent;
-        $active-bg-color: transparent;
+        $hover-bg: transparent;
+        $active-bg: transparent;
     }
 
-    @if $fg-color {
-        color: $fg-color;
-        @if not $hover-color {
-            $hover-color: color.scale(
-                $color: color.complement($fg-color),
+    @if $fg {
+        color: $fg;
+        @if not $hover {
+            $hover: color.scale(
+                $color: color.complement($fg),
                 $lightness: $lum
             );
         }
-        @if not $active-color {
-            $active-color: color.scale(
-                $color: $fg-color,
+        @if not $active {
+            $active: color.scale(
+                $color: $fg,
                 $lightness: calc(-1 * $lum)
             );            
         }
 
     }  @else {
         color: currentcolor;
-        $hover-color: currentcolor;
-        $active-color: currentcolor;
+        $hover: currentcolor;
+        $active: currentcolor;
     }
 
     @include fof-transition($property: color);
@@ -105,13 +105,13 @@
 
 
     &:hover {
-        color: $hover-color;
-        background-color: $hover-bg-color;
+        color: $hover;
+        background-color: $hover-bg;
     }
 
     &:active {
-        color: $active-color;
-        background-color: $active-bg-color;
+        color: $active;
+        background-color: $active-bg;
     }
 }
 

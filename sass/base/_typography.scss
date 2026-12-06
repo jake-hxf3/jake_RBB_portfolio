@@ -50,7 +50,7 @@ p {
 
 a {
     font-size: 1rem;
-    @include A.brand-color(A.$blue, $hover-color: A.$red);
+    @include A.brand-color(A.$blue, $hover: A.$red);
     transition-duration: 0.35s;
 }
 
