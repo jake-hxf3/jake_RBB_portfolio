@@ -22,9 +22,11 @@
 @mixin brand-color(
         $fg-color: null,
         $bg-color: null,
-        $lum: 20%,
         $hover-color: null,
         $hover-bg-color: null,
+        $active-color: null,
+        $active-bg-color: null,
+        $lum: 20%,
 ) 
 {
     @if $bg-color {
@@ -33,9 +35,14 @@
             $color: $bg-color, 
             $lightness: $lum
         );
+        $active-bg-color: color.scale(
+            $color: $bg-color, 
+            $lightness: calc(-1 * $lum)
+        );
     } @else {
         background-color: transparent;
         $hover-bg-color: transparent;
+        $active-bg-color: transparent;
     }
 
     @if $fg-color {
@@ -44,9 +51,14 @@
             $color: color.complement($fg-color),
             $lightness: $lum
         );
+        $active-color: color.scale(
+            $color: $fg-color,
+            $lightness: calc(-1 * $lum)
+        );
     }  @else {
         color: currentcolor;
         $hover-color: currentcolor;
+        $active-color: currentcolor;
     }
 
     @include fof-transition($property: color);
@@ -56,6 +68,11 @@
     &:hover {
         color: $hover-color;
         background-color: $hover-bg-color;
+    }
+
+    &:active {
+        color: $active-color;
+        background-color: $active-bg-color;
     }
 }
 
