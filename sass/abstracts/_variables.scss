@@ -2,9 +2,29 @@
 @use 'sass:color';
 
 $red: #f30023;
+$darkred: #850000;
 $blue: #4030f3;
+$darkblue: #1b1373;
+$paleblue: #D1CBFF;
 $black: #000003;
+
+// used for buttons
+$b-blue: #262850;
+$b-red: #B70000;
+$b-orange: #FF5403;
+
+// used for icons
+$i-red: #a00000;
+$i-blue: #3b3f7a;
+
+
+// used for borders
+$bd-red: #f30000;
+$bd-blue: #807FA8;
+
 $bg-red: color.scale($color: $red, $lightness: -80%);
 $bg-blue: color.scale($color: $blue, $lightness: -80%);
+
+
 $fof: cubic-bezier(.7,.68,.22,1.0);
 $main-font: "Georama", Helvetica, sans-serif;

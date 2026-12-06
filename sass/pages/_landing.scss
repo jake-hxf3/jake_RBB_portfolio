@@ -6,6 +6,12 @@ body {
 
 #hero {
     @include A.main-gradient();
+
+    p {
+        font-size: 1.16rem;
+        font-weight: 500;
+        
+    }
 }
 
 .rift-3 {

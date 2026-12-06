@@ -44,7 +44,6 @@ h4 {
 }
 
 p {
-    font-style: italic;
     line-height: 2em;
 }
 
@@ -67,4 +66,16 @@ body {
 .text-s {
     //smaller
     font-size: 75%;
+}
+
+.sb {
+    font-weight: 500;
+}
+
+b, .b {
+    font-weight: bold;
+}
+
+i, .i {
+    font-style: italic;
 }
