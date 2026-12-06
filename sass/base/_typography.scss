@@ -45,10 +45,6 @@ h4 {
     font-weight: 400;
 }
 
-p {
-    line-height: 24px;
-}
-
 a {
     font-size: 1rem;
     @include A.brand-color(A.$blue, $hover: A.$red);
@@ -109,10 +105,4 @@ i, .text-i {
 
 .p-justify {
     text-align: justify;
-}
-
-@media screen and (min-width: 768px) {
-    p {
-        line-height: 2em;
-    }
 }
