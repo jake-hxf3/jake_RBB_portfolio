@@ -5,14 +5,44 @@ html {
     font-size: max(calc(1.5vw + 1px), 14px);
 }
 
-h2, .title {
+h2 {
     width: fit-content;
     font-size: 4rem;
     font-style: italic;
     font-weight: 600;
+    color: A.$red;
+}
+
+
+h3 {
+    width: fit-content;
+    font-size: 3rem;
+    font-weight: 400;
+    color: A.$red;
+}
+
+h4 {
+    width: fit-content;
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+a {
+    font-size: 1rem;
+    @include A.brand-color(A.$blue, $hover: A.$red);
+    transition-duration: 0.35s;
+}
+
+body {
+    font-family: A.$main-font;
+    color: white;
+}
+
+
+.title {
+    @extend h2;
     text-transform: uppercase;
     margin-top: 0.5rem;
-    color: A.$red;
 
     span{
         display: block;
@@ -32,29 +62,6 @@ h2, .title {
     }
 }
 
-
-
-h3 {
-    font-size: 3rem;
-    font-weight: 400;
-    color: A.$red;
-}
-
-h4 {
-    font-size: 1.5rem;
-    font-weight: 400;
-}
-
-a {
-    font-size: 1rem;
-    @include A.brand-color(A.$blue, $hover: A.$red);
-    transition-duration: 0.35s;
-}
-
-body {
-    font-family: A.$main-font;
-    color: white;
-}
 
 .text-l {
     // larger
