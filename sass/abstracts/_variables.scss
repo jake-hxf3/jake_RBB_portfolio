@@ -1,10 +1,10 @@
 @use 'fonts';
+@use 'sass:color';
 
 $red: #f30023;
 $blue: #4030f3;
 $black: #000003;
-$bg-blue: #0f0f33;
-$bg-red: #230000;
-$fg-blue: lighten($blue, 10%);
-$fg-red: lighten($red, 10%);
+$bg-red: color.scale($color: $red, $lightness: -80%);
+$bg-blue: color.scale($color: $blue, $lightness: -80%);
+$fof: cubic-bezier(.7,.68,.22,1.0);
 $main-font: "Georama", Helvetica, sans-serif;

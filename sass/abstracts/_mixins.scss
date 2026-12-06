@@ -1,3 +1,97 @@
-%fight-or-flight {
-    transition: 0.15s all cubic-bezier(.7,.68,.22,1.0);
+@use 'variables' as V;
+@use 'sass:color';
+
+@mixin prefix-prop($property, $value) {
+    -#{webkit}-#{$property}: $value;
+    -#{moz}-#{$property}: $value;
+    -#{ms}-#{$property}: $value;
+  #{$property}: $value;
+}
+
+@mixin fof-transition($time, $delay, $property) {
+    transition: $time $delay $property V.$fof;
+}
+
+@mixin square($width) {
+    aspect-ratio: 1/1 !important;
+    width: $width;
+    height: $width;
+}
+
+@mixin brand-color(
+        $fg-color: V.$black, 
+        $bg-color: V.$red, 
+        $hover-color: color.invert($color: $fg-color, $weight: 100%),
+        $hover-bg-color: color.invert($color: $bg-color, $weight: 100%)
+    ) {
+    color: $fg-color;
+    background-color: $bg-color;
+
+    &:hover {
+        color: $hover-color;
+        background-color: $hover-bg-color;
+    }
+}
+
+@mixin main-gradient($p1: 0%, $p2: $p1, $p3, $p4: $p3, $p5: 100%) {
+    background-image: linear-gradient(V.$grad-red-2 $p1, V.$grad-red-2 $p2, V.$grad-blue-2 $p3, V.$grad-blue-2 $p4, V.$black $p5);
+}
+
+@mixin show($state: true) {
+    @if $state {
+        opacity: 1;
+        max-height: 100vh;        
+    } @else {
+        opacity: 0;
+        max-height: 0;         
+    }
+}
+
+%abs-position {
+    position: absolute;
+    inset: 0;
+}
+
+%reset-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+%horizontal-list {
+  @extend %reset-list;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+
+  a {
+    text-decoration: none;
+    color: inherit;
+    @include fof-transition(0.25s, 0s, all);
+  }
+}
+
+%focus-visible {
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: 0.25rem solid #fff;
+    }
+}
+
+%true-bg {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+%div-image {
+    @extend %true-bg;
+    min-height: 33px;
+    min-width: 33px;
+    background-size: contain;
 }
