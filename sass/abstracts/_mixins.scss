@@ -164,7 +164,6 @@
 
 %abs-center {
     @extend %abs-position;
-    inset: unset;
     place-self: center;
 }
 

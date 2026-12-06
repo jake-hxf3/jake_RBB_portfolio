@@ -12,7 +12,7 @@ $cut: calc(100dvw * tan($slant) + 30px);
     @include A.flex(column, no-wrap, center, center);
 
     //background-color: rgb(0, 38, 38);
-
+}
     .wrapper {
         width: 100%;
         min-height: max-content;
@@ -20,7 +20,6 @@ $cut: calc(100dvw * tan($slant) + 30px);
         align-content: space-between;
         //background-color: rgba(0, 255, 255, 0.095);
     }
-}
 
 .pad-sect {
     padding: 11% 3.5vw;
@@ -55,11 +54,6 @@ $cut: calc(100dvw * tan($slant) + 30px);
 @media screen and (min-width: 768px) {
     .main-sect {
         max-height: 105dvw;
-
-        .wrapper {
-            width: 100%;
-            //align-content: unset;
-        }
 }
 
     .pad-sect {

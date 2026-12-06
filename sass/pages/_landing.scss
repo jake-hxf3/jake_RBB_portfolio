@@ -33,16 +33,17 @@ body {
 
 #sites-title {
     position: relative;
-    height: 800px;
+    min-height: 800px;
     align-content: center;
 
     .rift-3 {
-        @extend %abs-center;
+        position: absolute;
+        top: 0;
         right: -100px;
         z-index: 1;
         min-width: 70%;
         max-width: 100dvw;
-        height: 800px;
+        height: 100%;
         background-position: right center;
         filter: brightness(30%);
     }
