@@ -5,7 +5,7 @@ html {
     font-size: max(calc(1.5vw + 1px), 14px);
 }
 
-h2 {
+h2, .title {
     width: fit-content;
     font-size: 4rem;
     font-style: italic;
