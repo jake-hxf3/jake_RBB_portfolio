@@ -25,7 +25,7 @@ h2 {
             line-height: 1.06em;        
         }
 
-        &:last-child {
+        &:nth-child(2) {
             margin-left: 5rem;
         }
     }

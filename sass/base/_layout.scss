@@ -25,6 +25,9 @@
 
 .underlay {
     height: max-content;
+    z-index: 2;
+    position: relative;
+    top: -1px;
 
     &.sect-r {
         background-color: A.$bg-red;
@@ -38,6 +41,7 @@
 .overlay {
     @include A.diagonal();
     height: 300dvh;
+    z-index: 3;
 }
 
 
