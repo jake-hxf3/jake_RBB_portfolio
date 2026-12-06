@@ -114,15 +114,6 @@ body {
 .col-end-4	{grid-column-end: 4;}
 .col-end-5	{grid-column-end: 5;}
 
-/* Make the grid item span as large as possible if either start or end column is not specified */
-[class ^= "col-start"]:not([class ^= "col-end"]):not([class ^= "col-span"]) {
-   grid-column-end: -1;
-}
-
-[class ^= "col-end"]:not([class ^= "col-start"]):not([class ^= "col-span"]) {
-   grid-column-start: 1;
-}
-
 
 /* ---Tablet Library Grid Styles--- */
 
@@ -181,13 +172,6 @@ body {
    .m-col-end-12	{grid-column-end: 12;}
    .m-col-end-13	{grid-column-end: 13;}
 
-   [class ^= "m-col-start"]:not([class ^= "m-col-end"]):not([class ^= "m-col-span"]) {
-      grid-column-end: -1;
-   }
-
-   [class ^= "m-col-end"]:not([class ^= "m-col-start"]):not([class ^= "m-col-span"]) {
-      grid-column-start: 1;
-   }
 }
 
 /* ---Desktop Library Grid Styles--- */
@@ -245,13 +229,6 @@ body {
    .l-col-end-12	{grid-column-end: 12;}
    .l-col-end-13	{grid-column-end: 13;}
 
-   [class ^= "l-col-start"]:not([class ^= "l-col-end"]):not([class ^= "l-col-span"]) {
-      grid-column-end: -1;
-   }
-
-   [class ^= "l-col-end"]:not([class ^= "l-col-start"]):not([class ^= "l-col-span"]) {
-      grid-column-start: 1;
-   }
 }
 
 /* ---X-Large Desktop Library Grid Styles--- */
@@ -309,11 +286,4 @@ body {
    .xl-col-end-12	{grid-column-end: 12;}
    .xl-col-end-13	{grid-column-end: 13;}
 
-   [class ^= "xl-col-start"]:not([class ^= "xl-col-end"]):not([class ^= "xl-col-span"]) {
-      grid-column-end: -1;
-   }
-
-   [class ^= "xl-col-end"]:not([class ^= "xl-col-start"]):not([class ^= "xl-col-span"]) {
-      grid-column-start: 1;
-   }
 }
