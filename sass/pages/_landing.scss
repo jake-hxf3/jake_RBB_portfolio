@@ -10,7 +10,7 @@ body {
     p {
         font-size: 1.16rem;
         font-weight: 500;
-        
+        @include A.brand-color($fg-color: green);
     }
 }
 

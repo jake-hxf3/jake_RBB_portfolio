@@ -8,7 +8,7 @@
   #{$property}: $value;
 }
 
-@mixin fof-transition($time, $delay, $property) {
+@mixin fof-transition($time: 0.25s, $delay: 0s, $property: all) {
     transition: $time $delay $property V.$fof;
 }
 
@@ -20,16 +20,19 @@
 
 // used for buttons
 @mixin brand-color(
+        $fg-color: null,
         $bg-color: null,
-        $fg-color: null, 
-        $lum: 40%,
-        $hover-bg-color: null,
+        $lum: 20%,
         $hover-color: null,
-    ) {
-
+        $hover-bg-color: null,
+) 
+{
     @if $bg-color {
         background-color: $bg-color;
-        $hover-bg-color: color.scale($color: $bg-color, $lightness: $lum);
+        $hover-bg-color: color.scale(
+            $color: $bg-color, 
+            $lightness: $lum
+        );
     } @else {
         background-color: transparent;
         $hover-bg-color: transparent;
@@ -37,11 +40,17 @@
 
     @if $fg-color {
         color: $fg-color;
-        $hover-color: color.complement($fg-color);
+        $hover-color: color.scale(
+            $color: color.complement($fg-color),
+            $lightness: $lum
+        );
     }  @else {
         color: currentcolor;
         $hover-color: currentcolor;
     }
+
+    @include fof-transition($property: color);
+    @include fof-transition($property: background-color);
 
 
     &:hover {
