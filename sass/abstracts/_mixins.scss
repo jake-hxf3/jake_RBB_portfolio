@@ -32,6 +32,20 @@
     align-items: $align;
 }
 
+@mixin grid-con(
+    $cols: 4, 
+    $gap: 16px, 
+    $width: 1fr,
+) {
+    display: grid;
+    grid-template-columns: repeat($cols, $width);
+    grid-auto-columns: $width;
+    column-gap: $gap;
+    grid-auto-flow: column;
+}
+
+
+
 @mixin show($state: true) {
     overflow-y: hidden;
 
@@ -146,6 +160,12 @@
 %abs-position {
     position: absolute;
     inset: 0;
+}
+
+%abs-center {
+    @extend %abs-position;
+    inset: unset;
+    place-self: center;
 }
 
 %reset-list {

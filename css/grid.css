@@ -105,6 +105,10 @@ body {
    place-self: center;
 }
 
+.z-top {
+   z-index: 30;
+}
+
 
 .col-span-1	{grid-column: span 1;}
 .col-span-2	{grid-column: span 2;}
