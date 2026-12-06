@@ -36,7 +36,7 @@ $cut: calc(100dvw * tan($slant) + 30px);
 
 .overlay {
     @include A.diagonal($cut);
-    overflow-x: hidden;
+    overflow: hidden;
     position: relative;
     z-index: 3;
 
