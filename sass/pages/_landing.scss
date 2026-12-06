@@ -5,8 +5,7 @@ body {
 }
 
 #hero {
-    margin-top: 32px;
-    @include A.main-gradient(0%, 0%, 0%, 100%, 100%);
+    @include A.main-gradient();
 }
 
 .rift-3 {
