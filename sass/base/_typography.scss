@@ -1,15 +1,23 @@
 @use '../abstracts' as A;
 
 html {
-    font-size: max(2vw, 16px);
+    // paragraph = 1rem
+    font-size: max(calc(1.6vw + 1px), 14px);
 }
 
 h2 {
-    font-size: 1.85rem;
+    font-size: 3rem;
+    color: A.$red;
 }
 
 h3 {
-    font-size: 1.5rem;
+    font-size: 2rem;
+    color: A.$red;
+}
+
+p {
+    font-style: italic;
+    line-height: 2em;
 }
 
 a {
