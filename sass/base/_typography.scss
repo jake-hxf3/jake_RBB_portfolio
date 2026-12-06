@@ -2,7 +2,7 @@
 
 html {
     // paragraph = 1rem
-    font-size: max(calc(1.6vw + 1px), 14px);
+    font-size: max(calc(1.5vw + 1px), 14px);
 }
 
 h2 {
@@ -49,6 +49,7 @@ p {
 }
 
 a {
+    font-size: 1rem;
     @include A.brand-color(A.$blue, $hover-color: A.$red);
     transition-duration: 0.35s;
 }
