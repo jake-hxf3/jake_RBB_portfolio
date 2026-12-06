@@ -31,6 +31,23 @@ body {
 }
 
 
+#sites-title {
+    position: relative;
+    height: 800px;
+    align-content: center;
+
+    .rift-3 {
+        @extend %abs-center;
+        right: -100px;
+        z-index: 1;
+        min-width: 70%;
+        max-width: 100dvw;
+        height: 800px;
+        background-position: right center;
+        filter: brightness(30%);
+    }
+}
+
 
 @media screen and (min-width: 768px) {
     #hero {
