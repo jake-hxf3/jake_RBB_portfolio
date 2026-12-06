@@ -6,6 +6,7 @@ body {
 
 #hero {
     margin-top: 32px;
+    @include A.main-gradient(0%, 0%, 0%, 100%, 100%);
 }
 
 .rift-3 {
@@ -20,10 +21,6 @@ body {
     background-repeat: no-repeat;
     background-position-x: right;
     aspect-ratio: 792/425;
-}
-
-#main-bg {
-    background-image: linear-gradient(A.$bg-blue, A.$bg-red);
 }
 
 #project-title {
