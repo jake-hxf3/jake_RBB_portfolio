@@ -92,6 +92,7 @@ body {
    grid-row: 1/-1;
 }
 
+
 .col-span-1	{grid-column: span 1;}
 .col-span-2	{grid-column: span 2;}
 .col-span-3	{grid-column: span 3;}
@@ -108,6 +109,15 @@ body {
 .col-end-3	{grid-column-end: 3;}
 .col-end-4	{grid-column-end: 4;}
 .col-end-5	{grid-column-end: 5;}
+
+/* Make the grid item span as large as possible if either start or end column is not specified */
+[class *= "col-start"]:not([class *= "col-end"]) {
+   grid-column-end: -1;
+}
+
+[class *= "col-end"]:not([class *= "col-start"]) {
+   grid-column-start: 1;
+}
 
 
 /* ---Tablet Library Grid Styles--- */
@@ -165,6 +175,14 @@ body {
    .m-col-end-11	{grid-column-end: 11;}
    .m-col-end-12	{grid-column-end: 12;}
    .m-col-end-13	{grid-column-end: 13;}
+
+   [class *= "m-col-start"]:not([class *= "m-col-end"]) {
+      grid-column-end: -1;
+   }
+
+   [class *= "m-col-end"]:not([class *= "m-col-start"]) {
+      grid-column-start: 1;
+   }
 }
 
 /* ---Desktop Library Grid Styles--- */
@@ -221,6 +239,14 @@ body {
    .l-col-end-11	{grid-column-end: 11;}
    .l-col-end-12	{grid-column-end: 12;}
    .l-col-end-13	{grid-column-end: 13;}
+
+   [class *= "l-col-start"]:not([class *= "l-col-end"]) {
+      grid-column-end: -1;
+   }
+
+   [class *= "l-col-end"]:not([class *= "l-col-start"]) {
+      grid-column-start: 1;
+   }
 }
 
 /* ---X-Large Desktop Library Grid Styles--- */
@@ -277,4 +303,12 @@ body {
    .xl-col-end-11	{grid-column-end: 11;}
    .xl-col-end-12	{grid-column-end: 12;}
    .xl-col-end-13	{grid-column-end: 13;}
+
+   [class *= "xl-col-start"]:not([class *= "xl-col-end"]) {
+      grid-column-end: -1;
+   }
+
+   [class *= "xl-col-end"]:not([class *= "xl-col-start"]) {
+      grid-column-start: 1;
+   }
 }
