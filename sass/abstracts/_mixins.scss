@@ -35,9 +35,13 @@
 @mixin show($state: true) {
     @if $state {
         opacity: 1;
+        visibility: visible;
+        pointer-events: all;
         max-height: 100vh;        
     } @else {
         opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
         max-height: 0;         
     }
 }
@@ -133,13 +137,22 @@
 %horizontal-list {
   @extend %reset-list;
 
-  @include flex(row, wrap, center, center);
+  @include flex(row, wrap, space-between, center);
+
+  li {
+    text-align: center;
+  }
 
   a {
     text-decoration: none;
     color: inherit;
     @include fof-transition(0.25s, 0s, all);
   }
+}
+
+%vertical-list {
+    @extend %horizontal-list;
+    @include flex(column);
 }
 
 %focus-visible {
