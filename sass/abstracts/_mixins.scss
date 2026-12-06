@@ -31,14 +31,18 @@
 {
     @if $bg-color {
         background-color: $bg-color;
-        $hover-bg-color: color.scale(
-            $color: $bg-color, 
-            $lightness: $lum
-        );
-        $active-bg-color: color.scale(
-            $color: $bg-color, 
-            $lightness: calc(-1 * $lum)
-        );
+        @if not $hover-bg-color {
+            $hover-bg-color: color.scale(
+                $color: $bg-color, 
+                $lightness: $lum
+            );            
+        }
+        @if not $active-bg-color {
+            $active-bg-color: color.scale(
+                $color: $bg-color, 
+                $lightness: calc(-1 * $lum)
+            );            
+        }
     } @else {
         background-color: transparent;
         $hover-bg-color: transparent;
@@ -47,14 +51,19 @@
 
     @if $fg-color {
         color: $fg-color;
-        $hover-color: color.scale(
-            $color: color.complement($fg-color),
-            $lightness: $lum
-        );
-        $active-color: color.scale(
-            $color: $fg-color,
-            $lightness: calc(-1 * $lum)
-        );
+        @if not $hover-color {
+            $hover-color: color.scale(
+                $color: color.complement($fg-color),
+                $lightness: $lum
+            );
+        }
+        @if not $active-color {
+            $active-color: color.scale(
+                $color: $fg-color,
+                $lightness: calc(-1 * $lum)
+            );            
+        }
+
     }  @else {
         color: currentcolor;
         $hover-color: currentcolor;

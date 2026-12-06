@@ -22,7 +22,8 @@ h2 {
             font-weight: 300;
             text-transform: none;
             margin-top: 0.5rem;
-            line-height: 1.06em;        }
+            line-height: 1.06em;        
+        }
 
         &:last-child {
             margin-left: 5rem;
@@ -48,9 +49,8 @@ p {
 }
 
 a {
-    transition: 0.15s all cubic-bezier(.7,.68,.22,1.0);
-    text-decoration: none;
-    color: A.$red;
+    @include A.brand-color(A.$blue, $hover-color: A.$red);
+    transition-duration: 0.35s;
 }
 
 body {
