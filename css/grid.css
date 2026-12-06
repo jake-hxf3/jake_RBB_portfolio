@@ -115,11 +115,11 @@ body {
 .col-end-5	{grid-column-end: 5;}
 
 /* Make the grid item span as large as possible if either start or end column is not specified */
-[class ^= "col-start"]:not([class ^= "col-end"]) {
+[class ^= "col-start"]:not([class ^= "col-end"]):not([class ^= "col-span"]) {
    grid-column-end: -1;
 }
 
-[class ^= "col-end"]:not([class ^= "col-start"]) {
+[class ^= "col-end"]:not([class ^= "col-start"]):not([class ^= "col-span"]) {
    grid-column-start: 1;
 }
 
@@ -181,11 +181,11 @@ body {
    .m-col-end-12	{grid-column-end: 12;}
    .m-col-end-13	{grid-column-end: 13;}
 
-   [class *= "m-col-start"]:not([class *= "m-col-end"]) {
+   [class ^= "m-col-start"]:not([class ^= "m-col-end"]):not([class ^= "m-col-span"]) {
       grid-column-end: -1;
    }
 
-   [class *= "m-col-end"]:not([class *= "m-col-start"]) {
+   [class ^= "m-col-end"]:not([class ^= "m-col-start"]):not([class ^= "m-col-span"]) {
       grid-column-start: 1;
    }
 }
@@ -245,11 +245,11 @@ body {
    .l-col-end-12	{grid-column-end: 12;}
    .l-col-end-13	{grid-column-end: 13;}
 
-   [class *= "l-col-start"]:not([class *= "l-col-end"]) {
+   [class ^= "l-col-start"]:not([class ^= "l-col-end"]):not([class ^= "l-col-span"]) {
       grid-column-end: -1;
    }
 
-   [class *= "l-col-end"]:not([class *= "l-col-start"]) {
+   [class ^= "l-col-end"]:not([class ^= "l-col-start"]):not([class ^= "l-col-span"]) {
       grid-column-start: 1;
    }
 }
@@ -309,11 +309,11 @@ body {
    .xl-col-end-12	{grid-column-end: 12;}
    .xl-col-end-13	{grid-column-end: 13;}
 
-   [class *= "xl-col-start"]:not([class *= "xl-col-end"]) {
+   [class ^= "xl-col-start"]:not([class ^= "xl-col-end"]):not([class ^= "xl-col-span"]) {
       grid-column-end: -1;
    }
 
-   [class *= "xl-col-end"]:not([class *= "xl-col-start"]) {
+   [class ^= "xl-col-end"]:not([class ^= "xl-col-start"]):not([class ^= "xl-col-span"]) {
       grid-column-start: 1;
    }
 }
