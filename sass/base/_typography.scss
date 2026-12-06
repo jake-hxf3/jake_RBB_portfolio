@@ -6,8 +6,9 @@ html {
 }
 
 h2 {
-    font-size: 3rem;
+    font-size: 4rem;
     font-style: italic;
+    font-weight: 600;
     text-transform: uppercase;
     margin-top: 0.5rem;
     color: A.$red;
@@ -16,13 +17,12 @@ h2 {
         display: block;
 
         &:first-child {
-            font-size: 1.5rem;
+            font-size: 2rem;
             font-style: normal;
+            font-weight: 300;
             text-transform: none;
             margin-top: 0.5rem;
-            line-height: 1.06em;
-            font-weight: 300;
-        }
+            line-height: 1.06em;        }
 
         &:last-child {
             margin-left: 5rem;
@@ -33,8 +33,14 @@ h2 {
 
 
 h3 {
-    font-size: 2rem;
+    font-size: 3rem;
+    font-weight: 400;
     color: A.$red;
+}
+
+h4 {
+    font-size: 1.5rem;
+    font-weight: 400;
 }
 
 p {
@@ -51,4 +57,14 @@ a {
 body {
     font-family: A.$main-font;
     color: white;
+}
+
+.text-l {
+    // larger
+    font-size: 150%;
+}
+
+.text-s {
+    //smaller
+    font-size: 75%;
 }
