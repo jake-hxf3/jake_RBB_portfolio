@@ -17,42 +17,37 @@ if ($requestType !== 'POST') {
 }
 
 
-function processFormInputs(array $input): array
-{
+// store the field labels
+$required = [
+    'fname' => 'First Name', 
+    'lname' => 'Last Name', 
+    'email' => 'Email address', 
+    'phone' => 'Phone number', 
+    'address' => 'Street address', 
+    'occupation' => 'Company/Institute'
+];
+
+$all = array_merge($required, [
+    'comment' => 'Comment'
+]);
+
+
+
+function processFormInputs(array $input): array {
     $result = [];
+    global $all;
     
-    $result['fname'] = $input['fname'] ?? null;
-    $result['lname'] = $input['lname'] ?? null;
+    forEach($all as $field => $label) {
+        $result[$field] = $input[$field] ?? null;
+    }
 
-    $result['email'] = $input['email'] ?? null;
-    $result['phone'] = $input['phone'] ?? null;
-
-    $result['address'] = $input['address'] ?? null;
-    $result['occupation'] = $input['occupation'] ?? null;
-
-    $result['comment'] = $input['comment'] ?? null;
-
-    // $result format: ['name' => (string), 'date' => (string), 'published' => (bool)]
     return $result;
 }
 
-function validateInputs(array $inputs): array
-{
+function validateInputs(array $inputs): array {
     $errors = [];
-
-    // store the field labels
-    $required = [
-        'fname' => 'First Name', 
-        'lname' => 'Last Name', 
-        'email' => 'Email address', 
-        'phone' => 'Phone number', 
-        'address' => 'Street address', 
-        'occupation' => 'Company/Institute'
-    ];
-
-    $all = array_merge($required, [
-        'comment' => 'Comment'
-    ]);
+    global $required;
+    global $all;
 
     // check required fields
     forEach($required as $field => $label) {
@@ -65,24 +60,20 @@ function validateInputs(array $inputs): array
     // add our individual field validations here;
     // i.e. name >=3 characters, is shorter than 40 characters, is not duplicated with an existing one, etc.
 
-    return $errors; // return whether or not we passed validation
+    return $errors;
 }
 
 
+$index = 'Location: /jake_RBB_portfolio/index.php';
 $input     = processFormInputs($_POST);
 $_SESSION['form_inputs'] = $input;
 
 
 $errors = validateInputs($input);
+$_SESSION['form_errors'] = $errors;
 
 
-$index = 'Location: /jake_RBB_portfolio/index.php';
-
-if ($errors) {
-
-    $_SESSION['form_errors'] = $errors;
-    
-    // add errors to the session here, or in validateInputs, etc.
+/*if ($errors) {
     header($index);
     exit;
 }
@@ -90,7 +81,7 @@ if ($errors) {
 $success = true;
 //$success = addIssue($input['name'], $input['date'], $input['published']);
 
-$_SESSION['success'] = $success;
+$_SESSION['success'] = $success;*/
 
 // PREPARE AND SEND EMAIL HERE 
 
