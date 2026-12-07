@@ -5,7 +5,7 @@ figure {
 
     img {
         aspect-ratio: 4/5;
-        object-fit: contain;
+        object-fit: cover;
     }
 }
 
@@ -27,6 +27,8 @@ figcaption {
     gap: 1rem;
 
     .fig-img {
+        padding-inline: 2rem;
+        overflow: hidden;
         flex: 4 1 200px;
     }
 

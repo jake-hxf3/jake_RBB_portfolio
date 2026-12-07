@@ -180,6 +180,14 @@
     place-self: center;
 }
 
+%img-con {
+    position: relative;
+
+    img {
+        @extend %abs-center;
+    }
+}
+
 %reset-list {
   margin: 0;
   padding: 0;
