@@ -14,7 +14,7 @@ function message_post(
     ?string $date) 
 {
     $comment = $comment ?? '';
-    $date = $date ?? date("Y-m-d");
+    $date = $date ?? '';
 
     $bindings = [$fname, $lname, $email, $phone, $address, $company, $comment, $date];
 

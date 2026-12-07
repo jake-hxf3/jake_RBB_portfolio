@@ -24,12 +24,11 @@ $required = [
     'email' => 'Email address', 
     'phone' => 'Phone number', 
     'address' => 'Street address', 
-    'company' => 'Company/Institute'
+    'company' => 'Company/Institute',
+    'comment' => 'Comment'
 ];
 
-$all = array_merge($required, [
-    'comment' => 'Comment'
-]);
+$all = $required;
 
 $namefields = ['fname', 'lname'];
 
@@ -54,9 +53,7 @@ function validateInputs(array $inputs): array {
     forEach($required as $field => $label) {
         if (empty($inputs[$field])) {
             $errors[$field] = 'Please fill out your '.$label.'.';
-        }
-
-        if (str_starts_with($inputs[$field], ' ')) {
+        } else if (str_starts_with($inputs[$field], ' ')) {
             $errors[$field] = $label." can't begin with a whitespace";
         }
     }
@@ -92,17 +89,17 @@ function validateInputs(array $inputs): array {
 
 
     $string = (string)$inputs["company"];
-    if(strlen($string) > 120) {
+    if($string && strlen($string) > 120) {
         $errors['company'] = 'Company/Institution exceeds character limit';
     }    
 
     $string = (string)$inputs["address"];
-    if(strlen($string) > 400) {
+    if($string && strlen($string) > 400) {
         $errors['address'] = 'Address exceeds character limit';
     }    
 
     $string = (string)$inputs["comment"];
-    if(strlen($string) > 400) {
+    if($string && strlen($string) > 400) {
         $errors['comment'] = 'Your comment exceeds 400 character limit';
     }    
 
@@ -124,11 +121,23 @@ if ($errors) {
     exit;
 }
 
-$success = true;
-//$success = addIssue($input['name'], $input['date'], $input['published']);
+$fname = $input['fname']; 
+$lname = $input['lname'];
+$email = $input['email'];
+$phone = $input['phone'];
+$address = $input['address'];
+$company = $input['company'];
+$comment = $input['comment'];
+$date = date('Y-m-d H:i:s', time());
+
+
+
+
+$success = message_post($fname, $lname, $email, $phone, $address, $company, $comment, $date);
 
 $_SESSION['success'] = $success;
 var_dump($input);
+var_dump($success);
 
 // PREPARE AND SEND EMAIL HERE 
 
