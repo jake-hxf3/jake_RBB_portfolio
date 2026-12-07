@@ -33,7 +33,6 @@ $all = array_merge($required, [
 
 $namefields = ['fname', 'lname'];
 
-
 function processFormInputs(array $input): array {
     $result = [];
     global $all;
@@ -72,19 +71,25 @@ function validateInputs(array $inputs): array {
     }
 
     $email = (string)$inputs["email"];
-    if(strlen($email) > 120) {
-        $errors['email'] = 'Email exceeds character limits';
-    }
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)){
-        $errors['email'] = "Your email is not in a correct format.";
+    if($email) {
+        if(strlen($email) > 120) {
+            $errors['email'] = 'Email exceeds character limits';
+        }
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)){
+            $errors['email'] = "Your email is not in a correct format.";
+        }        
     }
 
+
     $phone = (string)$inputs["phone"];
-    if(strlen($phone) > 12 || strlen($phone) < 8) {
-        $errors['phone'] = 'Your phone number has to be between 8 to 12 digits';
-    } else if(preg_match("/[^0-9|+]/", $phone)) {
-        $errors['phone'] = 'Your phone number must contain only numbers or a plus sign';
+    if($phone) {
+        if(strlen($phone) > 12 || strlen($phone) < 8) {
+            $errors['phone'] = 'Your phone number has to be between 8 to 12 digits';
+        } else if(preg_match("/[^0-9|+]/", $phone)) {
+            $errors['phone'] = 'Your phone number must contain only numbers or a plus sign';
+        }        
     }
+
 
     $string = (string)$inputs["company"];
     if(strlen($string) > 120) {
@@ -100,9 +105,6 @@ function validateInputs(array $inputs): array {
     if(strlen($string) > 400) {
         $errors['comment'] = 'Your comment exceeds 400 character limit';
     }    
-
-    // add our individual field validations here;
-    // i.e. name >=3 characters, is shorter than 40 characters, is not duplicated with an existing one, etc.
 
     return $errors;
 }

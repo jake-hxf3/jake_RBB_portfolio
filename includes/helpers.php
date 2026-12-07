@@ -16,10 +16,10 @@ function prettyDumpAndExit(mixed $x)
 }
 
 
-function errorStyle(array &$errors, string $name) {
-    // change style of an erroneous field
-    if(!empty($errors[$name])) {
-        echo 'error';
+function showErrorMessage(string $field) {
+    global $errors;
+    if($errors[$field] ?? false) {
+        echo '<p class="error">'.$errors[$field].'</p>';
     }
 }
 
