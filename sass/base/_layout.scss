@@ -3,6 +3,13 @@
 $slant: 7.80deg;
 $cut: calc(100dvw * tan($slant) + 30px);
 
+.ratio-w-sect {
+    max-width: 167dvh;
+    min-width: 90%;
+    height: min-content;
+    margin: 0 auto;
+}
+
 .full-h-sect {
     width: 100%;
     height: 100dvh;
