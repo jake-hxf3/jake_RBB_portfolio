@@ -33,17 +33,15 @@ body {
 
 #sites-title {
     position: relative;
-    min-height: 800px;
-    align-content: center;
+    height: 30rem;
+    align-items: start;
+    margin-bottom: 15%;
 
     .rift-3 {
         position: absolute;
-        top: 0;
-        right: -100px;
-        z-index: 1;
-        min-width: 70%;
-        //max-width: 100dvw;
-        height: 80%;
+        right: 0;
+        z-index: -1;
+        height: 100%;
         background-position: right center;
         filter: brightness(30%);
     }
