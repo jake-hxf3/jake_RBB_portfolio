@@ -36,11 +36,11 @@ function processFormInputs(array $input): array
     return $result;
 }
 
-function validateInputs(array $inputs): bool
+function validateInputs(array $inputs): array
 {
+    $errors = [];
 
-    /*$errors = [];
-
+    // store the field labels
     $required = [
         'fname' => 'First Name', 
         'lname' => 'Last Name', 
@@ -49,39 +49,36 @@ function validateInputs(array $inputs): bool
         'address' => 'Street address', 
         'occupation' => 'Company/Institute'
     ];
-    $all = array_merge($required, ['comment' => 'Comment']);
+
+    $all = array_merge($required, [
+        'comment' => 'Comment'
+    ]);
 
     // check required fields
-    forEach($required as $field) {
-        if (!isset($inputs[$field])) {
-            $errors[$field] = '"'.$field.'" must exist.';
-        } else if ($inputs[$field]==='') {
-            $errors[$field] = '"'.$field.'" must not be blank.';
-            $warning[] = "Please answer the required questions.";
+    forEach($required as $field => $label) {
+        if (empty($inputs[$field])) {
+            $errors[$field] = 'Please fill out your '.$label.'.';
         }
-    }*/
+    }
 
 
     // add our individual field validations here;
     // i.e. name >=3 characters, is shorter than 40 characters, is not duplicated with an existing one, etc.
-    //      date is in the future
-    //      published is a boolean, etc.
-    
-    return true; // return whether or not we passed validation
+
+    return $errors; // return whether or not we passed validation
 }
 
 
 $input     = processFormInputs($_POST);
-$_SESSION['inputs'] = $input;
+$_SESSION['form_inputs'] = $input;
 
-$validated = validateInputs($input);
-$errors = [];
 
-var_dump($validated);
+$errors = validateInputs($input);
+
 
 $index = 'Location: /jake_RBB_portfolio/index.php';
 
-if (!$validated) {
+if ($errors) {
 
     $_SESSION['form_errors'] = $errors;
     
