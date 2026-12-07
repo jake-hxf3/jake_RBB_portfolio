@@ -95,7 +95,7 @@
                             <textarea id="comment" name="comment" maxlength="550"></textarea>
                         </div>
 
-                        <button class="col-span-full" submit="">SUBMIT</button>
+                        <button class="col-span-full" type="submit">SUBMIT</button>
                 </form>
             </div>
         </main>

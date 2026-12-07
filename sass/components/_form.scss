@@ -16,6 +16,7 @@
     width: 100%;
     padding: 0.5rem; 
     font-size: 1rem;
+    margin-top: 0.5rem;
 }
 
 form {
@@ -28,10 +29,6 @@ form {
 
         &:not([type="radio"],[type="checkbox"]) {
             @extend %block-inputs;
-
-            &:has(+label) {
-                margin-top: 1.5rem;
-            }
         }
 
         &:is([type="radio"],[type="checkbox"]){
@@ -47,5 +44,10 @@ form {
         @extend %block-inputs;
         height: 5rem;
         resize: none;
+    }
+
+    button[type="submit"] {
+        min-width: 20%;
+        margin-top: 2rem;
     }
 }
