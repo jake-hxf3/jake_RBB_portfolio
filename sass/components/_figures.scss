@@ -13,16 +13,12 @@ figure {
 figcaption {
     .fig-title {
         color: A.$orange;
-        margin-top: 1rem;
-
-        &+.fig-desc {
-            margin-top: 1rem;
-        }
+        margin-top: 1em;
     }
 
     p.fig-desc {
-        line-height: 2rem;
-        margin-bottom: 2rem;
+        line-height: 2em;
+        margin: 1em 0 2em 0;
     }
 }
 
