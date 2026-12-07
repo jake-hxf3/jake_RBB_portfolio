@@ -59,7 +59,7 @@
             </div>
 
             <div id="contact me" class="underlay pad-sect">
-                <form action="" method="POST" class="grid-con">
+                <form action="process_messages.php" method="POST" class="grid-con">
                     <h2 class="col-span-full"><span>Contact me</span></h2>
                         <div class="col-span-4 m-col-span-6">
                             <label for="fname" class="">First Name</label>
