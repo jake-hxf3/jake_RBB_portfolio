@@ -32,7 +32,7 @@ function getConnection()
 
 
 // utility function used for any place we query from the database
-function query(string $query, array $bindings = []) {
+function query(string $query, array $bindings = [], ?bool $ret = true) {
     // get the mySQLi object
     $connection     = getConnection();
     // prepare a statement
@@ -44,6 +44,10 @@ function query(string $query, array $bindings = []) {
 
     if(!$success) {
         return null;
+    }
+
+    if(!$ret) {
+        return $success;
     }
 
     $result = mysqli_stmt_get_result($statement);

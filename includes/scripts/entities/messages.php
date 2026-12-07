@@ -18,7 +18,7 @@ function message_post(
 
     $bindings = [$fname, $lname, $email, $phone, $address, $company, $comment, $date];
 
-    $queryResult = query('INSERT INTO `messages` (`first_name`, `last_name`, `email`, `phone`, `address`, `company`, `comment`, `date_posted`) VALUE (?, ?, ?, ?, ?, ?, ?, ?);', $bindings);
+    $queryResult = query('INSERT INTO `messages` (`first_name`, `last_name`, `email`, `phone`, `address`, `company`, `comment`, `date_posted`) VALUE (?, ?, ?, ?, ?, ?, ?, ?);', $bindings, false);
 
     return (bool) $queryResult;
 }
