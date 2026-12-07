@@ -19,13 +19,14 @@ function prettyDumpAndExit(mixed $x)
 function showErrorMessage(string $field) {
     global $errors;
     if($errors[$field] ?? false) {
-        echo '<p class="error">'.$errors[$field].'</p>';
+        echo '<p id="err-'.$field.'" class="error hidden">'.$errors[$field].'</p>';
     }
 }
 
 
 // this one will keep the entered value if submitted incorrectly
 function showLastInput(array &$record, string $field) {
+    global $record;
     if(isset($record[$field])) {
         echo $record[$field];
     }

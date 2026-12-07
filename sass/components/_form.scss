@@ -50,4 +50,12 @@ form {
         min-width: 20%;
         margin-top: 2rem;
     }
+
+    p.error + input:not([placeholder=""]){
+        border-color: A.$darkred;
+        &::placeholder {
+            color: A.$palered;
+            font-size: 0.75rem;
+        }
+    }
 }

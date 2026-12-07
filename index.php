@@ -137,4 +137,6 @@ if($success) {
         </main>
 
     </body>
+
+    <script src="js/main.js"></script>
 </html>
