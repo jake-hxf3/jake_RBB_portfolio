@@ -2,7 +2,8 @@
 @use 'sass:color';
 
 button, [class*="btn"] {
-    display: block;
+    display: grid;
+    place-items: center;
     padding: 1.1rem;
     text-align: center;
     font-family: A.$main-font;
@@ -10,6 +11,7 @@ button, [class*="btn"] {
     min-width: fit-content;
     font-size: 1rem;
     border: none;
+    text-decoration: none;
     cursor: pointer;
 
     @include A.brand-color(#fff, A.$b-red);
@@ -20,7 +22,7 @@ button, [class*="btn"] {
     text-transform: uppercase;
     padding: 7.5%;
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 600;
 }
 
 .btn-black {
