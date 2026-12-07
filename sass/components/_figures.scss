@@ -1,0 +1,39 @@
+@use '../abstracts/' as A;
+
+figure {
+    margin: 0;
+
+    img {
+        background-color: aliceblue;
+        aspect-ratio: 4/5;
+        object-fit: contain;
+    }
+}
+
+figcaption {
+    .fig-title {
+        color: A.$orange;
+        margin-top: 1rem;
+
+        &+.fig-desc {
+            margin-top: 1rem;
+        }
+    }
+
+    p.fig-desc {
+        line-height: 2rem;
+        margin-bottom: 2rem;
+    }
+}
+
+.pointer {
+    @include A.flex($align: center);
+
+    &::before {
+        content: "▲";
+        display: inline;
+        color: A.$blue;
+        font-size: 5rem;
+        margin-right: 1rem;
+    }
+}
