@@ -24,22 +24,23 @@ figcaption {
 
 .fig-proj {
     @include A.flex($align: center);
-    gap: 2rem;
+    gap: 1rem;
 
     .fig-img {
         flex: 4 1 200px;
     }
 
     figcaption {
-        order: -1;
         flex: 5 1 250px;
     }
 }
 
 .pointer {
+    @include A.flex($wrap: no-wrap);
     &::before {
         content: "▲";
-        display: inline;
+        display: block;
+        width: max-content;
         color: A.$blue;
         font-size: 0.8em;
         margin-right: 0.5em;
