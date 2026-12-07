@@ -81,9 +81,9 @@ if($success) {
 
             </div>
 
-            <div id="contact me" class="underlay pad-sect">
+            <div id="contact-me" class="underlay pad-sect">
                 <form action="includes/scripts/process_messages.php" method="POST" class="grid-con">
-                    <h2 class="col-span-full"><span>Contact me</span></h2>
+                    <h2 class="title col-span-full"><span>are you not impressed?</span>Contact me</h2>
                         <div class="col-span-4 m-col-span-6">
                             <label for="fname" class="">First Name</label>
                             <?php showErrorMessage('fname')?>

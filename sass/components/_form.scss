@@ -46,11 +46,6 @@ form {
         resize: none;
     }
 
-    button[type="submit"] {
-        min-width: 20%;
-        margin-top: 2rem;
-    }
-
     p.error + input:not([placeholder=""]){
         border-color: A.$darkred;
         &::placeholder {
