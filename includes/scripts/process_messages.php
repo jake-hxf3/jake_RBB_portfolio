@@ -31,7 +31,6 @@ $all = array_merge($required, [
     'comment' => 'Comment'
 ]);
 
-
 $namefields = ['fname', 'lname'];
 
 
@@ -59,12 +58,12 @@ function validateInputs(array $inputs): array {
         }
 
         if (str_starts_with($inputs[$field], ' ')) {
-            $errors[$field] = "This field can't begin with a space: ".$label;
+            $errors[$field] = $label." can't begin with a whitespace";
         }
     }
 
     forEach($namefields as $field) {
-        $name = (string)$inputs[$field];
+        $name = (string)$inputs[$field] ?? '';
         if(strlen($name) > 120) {
             $errors[$field] = $all[$field] .' exceeds character limits';
         } else if(preg_match("/[^a-z| ]/", $name)) {
@@ -72,7 +71,35 @@ function validateInputs(array $inputs): array {
         }
     }
 
+    $email = (string)$inputs["email"];
+    if(strlen($email) > 120) {
+        $errors['email'] = 'Email exceeds character limits';
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)){
+        $errors['email'] = "Your email is not in a correct format.";
+    }
 
+    $phone = (string)$inputs["phone"];
+    if(strlen($phone) > 12 || strlen($phone) < 8) {
+        $errors['phone'] = 'Your phone number has to be between 8 to 12 digits';
+    } else if(preg_match("/[^0-9|+]/", $phone)) {
+        $errors['phone'] = 'Your phone number must contain only numbers or a plus sign';
+    }
+
+    $string = (string)$inputs["company"];
+    if(strlen($string) > 120) {
+        $errors['company'] = 'Company name exceeds character limit';
+    }    
+
+    $string = (string)$inputs["address"];
+    if(strlen($string) > 400) {
+        $errors['address'] = 'Address exceeds character limit';
+    }    
+
+    $string = (string)$inputs["comment"];
+    if(strlen($string) > 400) {
+        $errors['comment'] = 'Your comment exceeds 400 character limit';
+    }    
 
     // add our individual field validations here;
     // i.e. name >=3 characters, is shorter than 40 characters, is not duplicated with an existing one, etc.

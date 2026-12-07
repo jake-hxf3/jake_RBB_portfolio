@@ -106,7 +106,7 @@ if($success) {
 
                         <div class="col-span-4 m-col-span-6">
                             <label for="phone" class="">Phone number</label>
-                            <input id="phone" name="phone" maxlength="12" type="text" autocomplete="on" value="">
+                            <input id="phone" name="phone" minlength="8" maxlength="12" type="tel" autocomplete="on" value="">
                         </div>
 
                         <div class="col-span-4 m-col-span-6">
