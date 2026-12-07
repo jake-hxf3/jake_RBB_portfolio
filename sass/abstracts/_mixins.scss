@@ -23,13 +23,26 @@
     $direction: row,
     $wrap: wrap,
     $justify: space-between,
-    $align: center) {
+    $align: center,
+    $align-content: start
+) {
 
     display: flex;
     flex-direction: $direction;
     flex-wrap: $wrap;
-    justify-content: $justify;
-    align-items: $align;
+
+    @if $justify {
+        justify-content: $justify; 
+    }
+
+    @if $align {
+        align-items: $align;
+    }
+
+    @if $align-content {
+        align-content: $align-content;
+    }
+
 }
 
 @mixin grid-con(

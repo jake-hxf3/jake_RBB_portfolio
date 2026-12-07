@@ -17,14 +17,26 @@ figcaption {
     }
 
     p.fig-desc {
-        line-height: 2em;
+        line-height: 1.5em;
         margin: 0.8em 0 2em 0;
     }
 }
 
-.pointer {
-    @include A.flex($align: center);
 
+.fig-proj {
+    display: flex;
+    gap: 2rem;
+
+    img {
+        flex: 30dvw 2 2;
+    }
+
+    figcaption {
+        flex: 40dvw 3 3;
+    }
+}
+
+.pointer {
     &::before {
         content: "▲";
         display: inline;
