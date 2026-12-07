@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 session_start();
 
-require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/../helpers.php';
 require_once __DIR__ . '/database.php';
 //require_once __DIR__ . '/entities/issues.php';
 
-$index = __DIR__ . '/../index.php';
+$index = __DIR__ . '/../../index.php';
 
 // this prevents requests other than POST, specified in the form from index.php
 $requestType = $_SERVER['REQUEST_METHOD'];
@@ -22,14 +22,16 @@ function processFormInputs(array $input): array
 {
     $result = [];
     
-    $result['name'] = $input['name'] ?? null;
-    $result['date'] = $input['date'] ?? null;
-    
-    if (array_key_exists('published', $input) && $input['published'] === 'on') {
-        $result['published'] = true;
-    } else {
-        $result['published'] = false;
-    }
+    $result['fname'] = $input['fname'] ?? null;
+    $result['lname'] = $input['lname'] ?? null;
+
+    $result['email'] = $input['email'] ?? null;
+    $result['phone'] = $input['phone'] ?? null;
+
+    $result['address'] = $input['address'] ?? null;
+    $result['occupation'] = $input['occupation'] ?? null;
+
+    $result['comment'] = $input['comment'] ?? null;
 
     // $result format: ['name' => (string), 'date' => (string), 'published' => (bool)]
     return $result;
@@ -37,6 +39,30 @@ function processFormInputs(array $input): array
 
 function validateInputs(array $inputs): bool
 {
+
+    /*$errors = [];
+
+    $required = [
+        'fname' => 'First Name', 
+        'lname' => 'Last Name', 
+        'email' => 'Email address', 
+        'phone' => 'Phone number', 
+        'address' => 'Street address', 
+        'occupation' => 'Company/Institute'
+    ];
+    $all = array_merge($required, ['comment' => 'Comment']);
+
+    // check required fields
+    forEach($required as $field) {
+        if (!isset($inputs[$field])) {
+            $errors[$field] = '"'.$field.'" must exist.';
+        } else if ($inputs[$field]==='') {
+            $errors[$field] = '"'.$field.'" must not be blank.';
+            $warning[] = "Please answer the required questions.";
+        }
+    }*/
+
+
     // add our individual field validations here;
     // i.e. name >=3 characters, is shorter than 40 characters, is not duplicated with an existing one, etc.
     //      date is in the future
@@ -49,13 +75,12 @@ function validateInputs(array $inputs): bool
 $input     = processFormInputs($_POST);
 $validated = validateInputs($input);
 
-/*if (!$validated) {
+if (!$validated) {
     // add errors to the session here, or in validateInputs, etc.
-    header('Location: /week11-12/add-issue.php');
+    header($index);
     exit;
 }
 
-$success = addIssue($input['name'], $input['date'], $input['published']);
-header('Location: /week11-12/add-issue.php');
-*/
+//$success = addIssue($input['name'], $input['date'], $input['published']);
+header($index);
 

@@ -1,3 +1,29 @@
+<?php
+declare(strict_types=1);
+session_start();
+
+require_once __DIR__ . '/includes/helpers.php';
+
+
+$success = $_SESSION['success'] ?? false;
+$sent = $_SESSION['sent'] ?? false;
+
+$errors = $_SESSION['form_errors'] ?? [];
+$submittedInputs = $_SESSION['form_input'] ?? [];
+
+prettyDump($submittedInputs);
+
+// free session variables afterwards
+/*$_SESSION['form_input'] = [];
+$_SESSION['form_errors'] = [];
+$_SESSION['warning'] = [];
+
+// erase submitted inputs if sent
+if($success) {
+    $submittedInputs = [];
+}*/
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,7 +85,7 @@
             </div>
 
             <div id="contact me" class="underlay pad-sect">
-                <form action="process_messages.php" method="POST" class="grid-con">
+                <form action="includes/scripts/process_messages.php" method="POST" class="grid-con">
                     <h2 class="col-span-full"><span>Contact me</span></h2>
                         <div class="col-span-4 m-col-span-6">
                             <label for="fname" class="">First Name</label>
