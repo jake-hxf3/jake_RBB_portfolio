@@ -16,6 +16,9 @@ function prettyDumpAndExit(mixed $x)
 }
 
 
+
+// to be used on the index.php page
+
 function showErrorMessage(string $field) {
     global $errors;
     if($errors[$field] ?? false) {
@@ -25,10 +28,19 @@ function showErrorMessage(string $field) {
 
 
 // this one will keep the entered value if submitted incorrectly
-function showLastInput(array &$record, string $field) {
-    global $record;
-    if(isset($record[$field])) {
-        echo $record[$field];
+function showLastInput(string $field) {
+    global $submittedInputs;
+    global $errors;
+
+    $record = $submittedInputs[$field] ?? false;
+    $error = $errors[$field] ?? false;
+
+    if($error) {
+        return;
+    }
+
+    if($record) {
+        echo $record;
     }
 }
 

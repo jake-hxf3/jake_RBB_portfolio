@@ -17,11 +17,10 @@ if($errors) {
 prettyDump($submittedInputs);
 
 // free session variables afterwards
-/*$_SESSION['form_input'] = [];
+$_SESSION['form_inputs'] = [];
 $_SESSION['form_errors'] = [];
-$_SESSION['warning'] = [];
 
-// erase submitted inputs if sent
+/*// erase submitted inputs if sent
 if($success) {
     $submittedInputs = [];
 }*/
@@ -93,42 +92,42 @@ if($success) {
                         <div class="col-span-4 m-col-span-6">
                             <label for="fname" class="">First Name</label>
                             <?php showErrorMessage('fname')?>
-                            <input id="fname" name="fname" maxlength="120" type="text" autocomplete="on" value="">
+                            <input id="fname" name="fname" maxlength="120" type="text" autocomplete="on" value="<?php showLastInput('fname') ?>">
                         </div>
                         <div class="col-span-4 m-col-span-6">
                             <label for="lname" class="">Last Name</label>
                             <?php showErrorMessage('lname')?>
-                            <input id="lname" name="lname" maxlength="120" type="text" autocomplete="on" value="">
+                            <input id="lname" name="lname" maxlength="120" type="text" autocomplete="on" value="<?php showLastInput('lname') ?>">
                         </div>
 
                         <div class="col-span-4 m-col-span-6">
                             <label for="email" class="">Email</label>
                             <?php showErrorMessage('email')?>
-                            <input id="email" name="email" type="email" autocomplete="on" placeholder="name@email.com" value="">
+                            <input id="email" name="email" type="email" autocomplete="on" placeholder="name@email.com" value="<?php showLastInput('email') ?>">
                         </div>
 
                         <div class="col-span-4 m-col-span-6">
                             <label for="phone" class="">Phone number</label>
                             <?php showErrorMessage('phone')?>
-                            <input id="phone" name="phone" minlength="8" maxlength="12" type="tel" autocomplete="on" value="">
+                            <input id="phone" name="phone" minlength="8" maxlength="12" type="tel" autocomplete="on" placeholder="+0123456789" value="<?php showLastInput('phone') ?>">
                         </div>
 
                         <div class="col-span-4 m-col-span-6">
                             <label for="address" class="">Address</label>
                             <?php showErrorMessage('address')?>
-                            <input id="address" name="address" maxlength="400" type="text" autocomplete="on" value="">
+                            <input id="address" name="address" maxlength="400" type="text" autocomplete="on" value="<?php showLastInput('address') ?>">
                         </div>
 
                         <div class="col-span-4 m-col-span-6">
                             <label for="occupation" class="">Company/Institute</label>
                             <?php showErrorMessage('occupation')?>
-                            <input id="occupation" name="occupation" maxlength="120" type="text" autocomplete="on" value="">
+                            <input id="occupation" name="occupation" maxlength="120" type="text" autocomplete="on" value="<?php showLastInput('occupation') ?>">
                         </div>
 
                         <div class="col-span-full m-col-span-8">
                             <label for="comment">Your comment</label>
                             <?php showErrorMessage('comment')?>
-                            <textarea id="comment" name="comment" maxlength="550"></textarea>
+                            <textarea id="comment" name="comment" maxlength="550"><?php showLastInput('comment') ?></textarea>
                         </div>
 
                         <button class="col-span-full" type="submit">SUBMIT</button>
