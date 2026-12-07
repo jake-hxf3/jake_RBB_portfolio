@@ -106,7 +106,7 @@ if($success) {
 
                         <div class="col-span-4 m-col-span-6">
                             <label for="phone" class="">Phone number</label>
-                            <input id="phone" name="phone" maxlength="120" type="text" autocomplete="on" value="">
+                            <input id="phone" name="phone" maxlength="12" type="text" autocomplete="on" value="">
                         </div>
 
                         <div class="col-span-4 m-col-span-6">
@@ -116,7 +116,7 @@ if($success) {
 
                         <div class="col-span-4 m-col-span-6">
                             <label for="occupation" class="">Company/Institute</label>
-                            <input id="occupation" name="occupation" maxlength="100" type="text" autocomplete="on" value="">
+                            <input id="occupation" name="occupation" maxlength="120" type="text" autocomplete="on" value="">
                         </div>
 
                         <div class="col-span-full m-col-span-8">

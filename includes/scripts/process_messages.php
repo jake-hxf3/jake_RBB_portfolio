@@ -32,6 +32,8 @@ $all = array_merge($required, [
 ]);
 
 
+$namefields = ['fname', 'lname'];
+
 
 function processFormInputs(array $input): array {
     $result = [];
@@ -47,6 +49,7 @@ function processFormInputs(array $input): array {
 function validateInputs(array $inputs): array {
     $errors = [];
     global $required;
+    global $namefields;
     global $all;
 
     // check required fields
@@ -54,7 +57,21 @@ function validateInputs(array $inputs): array {
         if (empty($inputs[$field])) {
             $errors[$field] = 'Please fill out your '.$label.'.';
         }
+
+        if (str_starts_with($inputs[$field], ' ')) {
+            $errors[$field] = "This field can't begin with a space: ".$label;
+        }
     }
+
+    forEach($namefields as $field) {
+        $name = (string)$inputs[$field];
+        if(strlen($name) > 120) {
+            $errors[$field] = $all[$field] .' exceeds character limits';
+        } else if(preg_match("/[^a-z| ]/", $name)) {
+            $errors[$field] = 'Your '. $all[$field] .' must contain only letters';
+        }
+    }
+
 
 
     // add our individual field validations here;
