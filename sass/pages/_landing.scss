@@ -51,7 +51,7 @@ body {
 
 #sites-gallery {
     figure .cta {
-        padding-inline: 5rem;
+        padding: 0.6rem 5rem;
     }
 }
 
@@ -73,6 +73,13 @@ body {
         p.text-sb {
             order: 1;
             margin-bottom: 0;
+        }
+    }
+
+    #sites-gallery {
+        figure .cta {
+            justify-self: end;
+            padding: 0.5rem 4rem;
         }
     }
 }
