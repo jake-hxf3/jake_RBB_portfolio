@@ -8,7 +8,6 @@ require_once __DIR__ . '/../helpers.php';
 require_once __DIR__ . '/database.php';
 //require_once __DIR__ . '/entities/issues.php';
 
-$index = __DIR__ . '/../../index.php';
 
 // this prevents requests other than POST, specified in the form from index.php
 $requestType = $_SERVER['REQUEST_METHOD'];
@@ -73,14 +72,30 @@ function validateInputs(array $inputs): bool
 
 
 $input     = processFormInputs($_POST);
+$_SESSION['inputs'] = $input;
+
 $validated = validateInputs($input);
+$errors = [];
+
+var_dump($validated);
+
+$index = 'Location: /jake_RBB_portfolio/index.php';
 
 if (!$validated) {
+
+    $_SESSION['form_errors'] = $errors;
+    
     // add errors to the session here, or in validateInputs, etc.
     header($index);
     exit;
 }
 
+$success = true;
 //$success = addIssue($input['name'], $input['date'], $input['published']);
+
+$_SESSION['success'] = $success;
+
+// PREPARE AND SEND EMAIL HERE 
+
 header($index);
 
