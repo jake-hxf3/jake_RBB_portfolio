@@ -2,11 +2,20 @@
 
 declare(strict_types=1);
 
+session_start();
+
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/database.php';
-require_once __DIR__ . '/entities/issues.php';
+//require_once __DIR__ . '/entities/issues.php';
 
 $index = __DIR__ . '/../index.php';
+
+// this prevents requests other than POST, specified in the form from index.php
+$requestType = $_SERVER['REQUEST_METHOD'];
+if ($requestType !== 'POST') {
+    http_response_code(500);
+    exit('Must be a POST request!');
+}
 
 
 function processFormInputs(array $input): array
