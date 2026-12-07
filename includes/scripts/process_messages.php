@@ -6,7 +6,7 @@ session_start();
 
 require_once __DIR__ . '/../helpers.php';
 require_once __DIR__ . '/database.php';
-//require_once __DIR__ . '/entities/issues.php';
+require_once __DIR__ . '/entities/messages.php';
 
 
 // this prevents requests other than POST, specified in the form from index.php
@@ -24,7 +24,7 @@ $required = [
     'email' => 'Email address', 
     'phone' => 'Phone number', 
     'address' => 'Street address', 
-    'occupation' => 'Company/Institute'
+    'company' => 'Company/Institute'
 ];
 
 $all = array_merge($required, [
@@ -93,7 +93,7 @@ function validateInputs(array $inputs): array {
 
     $string = (string)$inputs["company"];
     if(strlen($string) > 120) {
-        $errors['company'] = 'Company name exceeds character limit';
+        $errors['company'] = 'Company/Institution exceeds character limit';
     }    
 
     $string = (string)$inputs["address"];
@@ -119,7 +119,7 @@ $errors = validateInputs($input);
 $_SESSION['form_errors'] = $errors;
 
 
-/*if ($errors) {
+if ($errors) {
     header($index);
     exit;
 }
@@ -127,9 +127,10 @@ $_SESSION['form_errors'] = $errors;
 $success = true;
 //$success = addIssue($input['name'], $input['date'], $input['published']);
 
-$_SESSION['success'] = $success;*/
+$_SESSION['success'] = $success;
+var_dump($input);
 
 // PREPARE AND SEND EMAIL HERE 
 
-header($index);
+//header($index);
 

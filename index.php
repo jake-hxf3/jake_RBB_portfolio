@@ -119,9 +119,9 @@ if($success) {
                         </div>
 
                         <div class="col-span-4 m-col-span-6">
-                            <label for="occupation" class="">Company/Institute</label>
-                            <?php showErrorMessage('occupation')?>
-                            <input id="occupation" name="occupation" maxlength="120" type="text" autocomplete="on" value="<?php showLastInput('occupation') ?>">
+                            <label for="company" class="">Company/Institute</label>
+                            <?php showErrorMessage('company')?>
+                            <input id="company" name="company" maxlength="120" type="text" autocomplete="on" value="<?php showLastInput('company') ?>">
                         </div>
 
                         <div class="col-span-full m-col-span-8">
