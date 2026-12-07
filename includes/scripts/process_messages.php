@@ -139,7 +139,21 @@ $_SESSION['success'] = $success;
 var_dump($input);
 var_dump($success);
 
-// PREPARE AND SEND EMAIL HERE 
 
-//header($index);
+// email survey results if there are no errors
+$to      = $email;
+$subject = 'JAKE RUSSELL - Contacted';
+$message = '';
+
+$message .= '<h1>Thanks for Reaching out</h1>';
+$message .= '<p><i>Greetings, '.$fname.'</i></p>';
+$message .= "<p>Your information and opinion has been recorded.</p>";
+$message .= "<p>Continue if you have any website to be constructed or any front-end problem to be deduced.</p>";
+
+//mail($to, $subject, $message);
+//echo($message);
+
+// Restrospect: PREPARE AND SEND EMAIL THROUGH HTML 
+
+header($index);
 

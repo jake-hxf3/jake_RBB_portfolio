@@ -11,11 +11,6 @@ $sent = $_SESSION['sent'] ?? false;
 $errors = $_SESSION['form_errors'] ?? [];
 $submittedInputs = $_SESSION['form_inputs'] ?? [];
 
-if($errors) {
-    prettyDump($errors);
-}
-prettyDump($submittedInputs);
-
 // free session variables afterwards
 $_SESSION['form_inputs'] = [];
 $_SESSION['form_errors'] = [];
