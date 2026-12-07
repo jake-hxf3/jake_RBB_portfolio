@@ -1,0 +1,62 @@
+@use '../abstracts/' as A;
+
+%inputs {
+    border: 0.15rem solid A.$bd-blue;
+    background-color: A.$black;
+    color: #fff;
+    font-family: inherit;
+
+    &:focus {
+        outline: 1px solid A.$palered;
+    }
+}
+
+%block-inputs {
+    display: block;
+    width: 100%;
+    padding: 0.5rem; 
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+form {
+    div:has(input) {
+        margin-bottom: 2rem;
+    }
+
+    input {
+        @extend %inputs;
+
+        &:not([type="radio"],[type="checkbox"]) {
+            @extend %block-inputs;
+        }
+
+        &:is([type="radio"],[type="checkbox"]){
+            width: 2rem;
+            width: 2rem;
+            margin-right: 1rem;
+        }
+        
+    }
+
+    textarea {
+        @extend %inputs;
+        @extend %block-inputs;
+        height: 5rem;
+        resize: none;
+    }
+
+    button[type="submit"] {
+        min-width: 20%;
+        margin-top: 2rem;
+    }
+
+    p.error + input:not([placeholder=""]){
+        border-color: A.$darkred;
+        &::placeholder {
+            color: A.$palered;
+            font-size: 0.75rem;
+            font-style: italic;
+        }
+    }
+}
