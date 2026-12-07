@@ -1,35 +1,38 @@
 @use '../abstracts' as A;
+@use 'sass:color';
 
-%button-reset {
-    display: block;
-    padding: 15px;
+button, [class*="btn"] {
+    display: grid;
+    place-items: center;
+    padding: 0.8rem;
     text-align: center;
-    color: white;
-    background-color: A.$red;
-    border: none;
-    transition: 0.15s all cubic-bezier(.7,.68,.22,1.0);
-    cursor: pointer;
-}
-
-[class*="button"] {
-    @extend %button-reset;
-}
-
-button {
-    @extend %button-reset;
+    font-family: A.$main-font;
+    font-weight: 500;
+    min-width: max-content;
+    max-width: max-content;
     font-size: 1rem;
-    background-color: rgba(255, 255, 255, 0.2);
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
 
-    &:hover {
-        background-color: rgba(255, 255, 255, 0.4);
-    }
+    @include A.brand-color(#fff, A.$b-red);
+    transition-duration: 0.5s;
 }
 
-.button-1 {
-    background-color: A.$blue;
-
-    &:hover {
-        background-color: darken(A.$blue, 25%);
-    }
+.cta {
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    font-weight: 600;
 }
 
+.btn-black {
+    @include A.brand-color(#fff, A.$black);
+}
+
+.btn-blue {
+    @include A.brand-color(#fff, A.$b-blue);
+}
+
+.btn-orange {
+    @include A.brand-color(#000, A.$b-orange, #000, A.$red, #000, A.$darkred);
+}

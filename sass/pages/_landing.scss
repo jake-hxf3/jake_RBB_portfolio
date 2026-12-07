@@ -1,77 +1,79 @@
 @use '../abstracts' as A;
 
 body {
-    background-color: A.$bg-blue;
+    @include A.main-gradient();
 }
+
+
 
 #hero {
-    margin-top: 32px;
-}
+    @include A.main-gradient();
 
-.rift-3 {
-    background-image: url(../images/3-stroke.svg);
-    background-repeat: no-repeat;
-    aspect-ratio: 1/1;
-}
+    .title-3 {
+        background-position-x: center;
+        margin-bottom: 3rem;
+    }
 
-.title-3 {
-    background-image: url(../images/jacob-text-3.svg);
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position-x: right;
-    aspect-ratio: 792/425;
-}
+    p {
+        font-size: 1.16rem;
+        color: A.$paleblue;
+        margin-bottom: 1.5rem;
 
-#main-bg {
-    background-image: linear-gradient(A.$bg-blue, A.$red);
-}
+        &.text-sb {
+            color: A.$red;
+            margin-bottom: 5rem;
+        }
+    }
 
-#project-title {
-    height: 150vh;
-    display: grid;
-    place-items: center;
-
-    h2 {
-        font-weight: 300;
-        font-size: 3rem;
+    .cta {
+        min-width: 200px;
     }
 }
 
-.project {
-    background-color: A.$black;
 
-    .grid-con {
-        align-items: center;
-    }
-}
+#sites-title {
+    position: relative;
+    height: 80vmin;
+    min-height: 200px;
+    align-items: start;
+    margin-bottom: 15%;
 
-.project-img {
-    height: 100%;
-    overflow: hidden;
-
-    img {
-        object-fit: contain;
+    .rift-3 {
+        position: absolute;
+        right: -100px;
+        z-index: -1;
         height: 100%;
+        background-position: right center;
+        filter: brightness(30%);
     }
 }
 
-.project-text {
-    h3 {
-        font-size: 3.75rem;
-        line-height: 2.85rem;
-        font-weight: 450;
-        color: A.$red;
-    }
-
-    h3+p {
-        margin-block: 1rem;
-        line-height: 2rem;
-        font-style: italic;
+#sites-gallery {
+    figure .cta {
+        padding: 0.5rem 3rem;
+        font-size: inherit;
     }
 }
+
+
 
 @media screen and (min-width: 768px) {
-    .rift-3 {
-        order: -1;
+    #hero {
+
+        .title-3 {
+            background-position-x: right;
+            margin-bottom: 1rem;
+        }
+
+        p.text-n {
+            line-height: 1.75rem;
+            order: -1;
+        }
+
+        p.text-sb {
+            order: 1;
+            margin-bottom: 0;
+        }
     }
+
 }

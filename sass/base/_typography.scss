@@ -1,24 +1,115 @@
 @use '../abstracts' as A;
 
 html {
-    font-size: max(2vw, 16px);
+    // paragraph = 1rem
+    font-size: max(calc(1.5vw + 1px), 14px);
 }
 
 h2 {
-    font-size: 1.85rem;
+    width: fit-content;
+    font-size: 2rem;
+    font-style: italic;
+    font-weight: 600;
+    color: A.$red;
 }
 
+
 h3 {
+    width: fit-content;
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: A.$red;
+}
+
+h4 {
+    width: fit-content;
     font-size: 1.5rem;
+    font-weight: 400;
 }
 
 a {
-    transition: 0.15s all cubic-bezier(.7,.68,.22,1.0);
-    text-decoration: none;
-    color: A.$red;
+    font-size: 1rem;
+    @include A.brand-color(A.$blue, $hover: A.$red);
+    transition-duration: 0.35s;
 }
 
 body {
     font-family: A.$main-font;
     color: white;
+}
+
+
+.title {
+    @extend h2;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+
+    span{
+        display: block;
+
+        &:first-child {
+            font-size: 1.5rem;
+            font-style: normal;
+            font-weight: 300;
+            text-transform: none;
+            margin-top: 0.5rem;
+            line-height: 1.06em;        
+        }
+
+        &:nth-child(2) {
+            margin-left: 5rem;
+        }
+    }
+}
+
+
+.text-l {
+    // larger
+    font-size: 150%;
+}
+
+.text-s {
+    //smaller
+    font-size: 75%;
+}
+
+.text-lt {
+    //lighter
+    font-weight: 250;
+}
+
+.text-n {
+    font-weight: 300;
+}
+
+.text-sb {
+    font-weight: 500;
+}
+
+b, .text-b {
+    font-weight: bold;
+}
+
+i, .text-i {
+    font-style: italic;
+}
+
+.text-w {
+    text-wrap: pretty;
+}
+
+.p-left {
+    text-align: left;
+}
+
+.p-right {
+    text-align: right;
+}
+
+.p-center {
+    text-align: center;
+}
+
+.p-justify {
+    text-align: justify;
 }

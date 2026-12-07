@@ -60,11 +60,15 @@ body, p, h1, h2, h3, h4, h5 {
 
 
 /* ---Mobile Library Grid Styles--- */
+body {
+   min-width: 300px;
+}
 
  .grid-con { 
    display: grid;
    grid-template-columns: repeat(4, minmax(0, 1fr));
    grid-column-gap: 30px;
+   min-width: 300px;
  }
 
  .subgrid-con {
@@ -74,11 +78,15 @@ body, p, h1, h2, h3, h4, h5 {
 
 .full-width-grid-con {
    display: grid; 
+   min-width: 300px;
 	grid-template-columns: 1fr minmax(0, 1200px) 1fr;  
 }
 
  .center-grid-con {
+   display: grid;
+   grid-template-columns: repeat(4, minmax(0, 1fr));
    margin: 0 auto;
+   min-width: 300px;
    max-width: 1200px;
    padding-left: 15px;
    padding-right: 15px;
@@ -87,6 +95,20 @@ body, p, h1, h2, h3, h4, h5 {
 .row-overlap {
    grid-row: 1/-1;
 }
+
+.center-in {
+   display: grid;
+   place-items: center;
+}
+
+.center-out {
+   place-self: center;
+}
+
+.z-top {
+   z-index: 30;
+}
+
 
 .col-span-1	{grid-column: span 1;}
 .col-span-2	{grid-column: span 2;}
@@ -116,6 +138,7 @@ body, p, h1, h2, h3, h4, h5 {
    }
 
    .center-grid-con {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       padding-left: 16px;
       padding-right: 16px;
    }
@@ -161,6 +184,7 @@ body, p, h1, h2, h3, h4, h5 {
    .m-col-end-11	{grid-column-end: 11;}
    .m-col-end-12	{grid-column-end: 12;}
    .m-col-end-13	{grid-column-end: 13;}
+
 }
 
 /* ---Desktop Library Grid Styles--- */
@@ -217,6 +241,7 @@ body, p, h1, h2, h3, h4, h5 {
    .l-col-end-11	{grid-column-end: 11;}
    .l-col-end-12	{grid-column-end: 12;}
    .l-col-end-13	{grid-column-end: 13;}
+
 }
 
 /* ---X-Large Desktop Library Grid Styles--- */
@@ -273,4 +298,5 @@ body, p, h1, h2, h3, h4, h5 {
    .xl-col-end-11	{grid-column-end: 11;}
    .xl-col-end-12	{grid-column-end: 12;}
    .xl-col-end-13	{grid-column-end: 13;}
+
 }
