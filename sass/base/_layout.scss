@@ -3,16 +3,20 @@
 $slant: 7.80deg;
 $cut: calc(100dvw * tan($slant) + 30px);
 
-.main-sect {
+.full-h-sect {
     width: 100%;
     height: 100dvh;
     min-height: min-content;
-    max-height: 243dvw;
+    max-height: 105dvw;
+}
 
+.main-sect {
+    max-height: 243dvw;    
+    @extend .full-h-sect;
     @include A.flex(column, no-wrap, center, center);
 
     //background-color: rgb(0, 38, 38);
-}
+
     .wrapper {
         width: 100%;
         min-height: max-content;
@@ -20,6 +24,8 @@ $cut: calc(100dvw * tan($slant) + 30px);
         align-content: space-between;
         //background-color: rgba(0, 255, 255, 0.095);
     }
+}
+
 
 .pad-sect {
     padding: 11% 3.5vw;

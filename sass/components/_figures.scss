@@ -4,7 +4,6 @@ figure {
     margin: 0;
 
     img {
-        background-color: aliceblue;
         aspect-ratio: 4/5;
         object-fit: contain;
     }
@@ -24,15 +23,18 @@ figcaption {
 
 
 .fig-proj {
-    display: flex;
+    @include A.flex($align: center);
+    height: 85dvh;
+    margin: 0 auto;
     gap: 2rem;
 
-    img {
-        flex: 30dvw 2 2;
+    .fig-img {
+        flex: 4 1 200px;
     }
 
     figcaption {
-        flex: 40dvw 3 3;
+        order: -1;
+        flex: 5 1 250px;
     }
 }
 
