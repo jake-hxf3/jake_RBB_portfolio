@@ -49,10 +49,17 @@ body {
 }
 
 #sites-gallery {
+    @extend %reset-list;
     figure .cta {
         padding: 0.5rem 3rem;
         font-size: inherit;
     }
+
+    li {
+        margin-bottom: 20%;
+    }
+
+
 }
 
 #contact-me {
@@ -86,4 +93,10 @@ body {
         }
     }
 
+
+    #sites-gallery {
+        li:nth-child(even) figcaption {
+            order: -1;
+        }
+    }
 }
