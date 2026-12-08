@@ -16,7 +16,7 @@
     right: 0;
     left: 0;
     bottom: 0;
-    padding: 0.25rem 1rem 0.5rem;
+    padding: 1% 0;
     background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,1));
     display: none;
     transition: all 0.5s ease;
@@ -65,7 +65,6 @@
 
 .stop {
   display: none;
-  margin-right: 1rem;
 }
 
 .volume {
@@ -87,7 +86,7 @@
   color: white;
   font-size: 1rem;
   font-family: Arial, Helvetica, sans-serif;
-  margin-right: 0.95rem;
+  margin-right: 1%;
 }
 
 
@@ -226,10 +225,6 @@
 }
 
 @media screen and (min-width: 768px) {
-.player-icon{
-  margin-left: 1.25rem;
-}
-
 .stop {
   display: block;
 }
@@ -248,10 +243,6 @@
 }
 
 @media screen and (min-width: 380px) {
-  .video-controls {
-    padding: 1.25rem;
-  }
-
   .volume:hover #change-vol {
     display: block;
     animation: expand 0.5s 0.1s cubic-bezier(0.38, 0.97, 0.56, 0.76) forwards;

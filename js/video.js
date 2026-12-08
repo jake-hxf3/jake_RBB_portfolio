@@ -3,7 +3,6 @@ const player = document.querySelector("video");
 const playerCon = document.querySelector("#player-container");
 const playButton = document.querySelector("#play-button");
 const stopButton = document.querySelector("#stop-button");
-const captButton = document.querySelector("#caption");
 const volButton = document.querySelector("#vol-button");
 const volumeSlider = document.querySelector("#change-vol");
 const fullScreen = document.querySelector("#full-screen");
@@ -147,7 +146,6 @@ playButton.addEventListener("click", playVideo);
 stopButton.addEventListener("click", stopVideo);
 volButton.addEventListener("click", toggleSound);
 volumeSlider.addEventListener("input", changeVolume);
-caption.addEventListener("click", toggleCaption);
 fullScreen.addEventListener("click", toggleFullScreen);
 
 videoControls.addEventListener("mouseenter", showControls);
