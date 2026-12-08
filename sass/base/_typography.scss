@@ -55,10 +55,6 @@ body {
             margin-top: 0.5rem;
             line-height: 1.06em;        
         }
-
-        &:nth-child(2) {
-            margin-left: 5rem;
-        }
     }
 }
 
@@ -114,4 +110,12 @@ i, .text-i {
 
 .p-justify {
     text-align: justify;
+}
+
+@media screen and (min-width: 768px) {
+    .title {
+        span:nth-child(2) {
+            margin-left: 5rem;
+        }
+    }
 }
