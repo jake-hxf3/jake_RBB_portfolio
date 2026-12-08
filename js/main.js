@@ -66,6 +66,7 @@ function removeErrorStyle(e) {
 
 
 function loadProjInfo(record) {
+    if(!liTemp) return;
     if(!Array.isArray(record) || record.length == 0) return;
     record.forEach((proj) => {
         const clone = liTemp.content.cloneNode(true);
