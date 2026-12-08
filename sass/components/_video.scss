@@ -1,7 +1,6 @@
 .custom-video {
     margin-block: 1rem;
     position: relative;
-    /* allow the video to expland to full screen and stack properly */
     display: flex;
     flex-direction: column;
 }
@@ -16,7 +15,7 @@
     right: 0;
     left: 0;
     bottom: 0;
-    padding: 1% 0;
+    padding: 1% 2%;
     background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,1));
     display: none;
     transition: all 0.5s ease;
@@ -261,6 +260,7 @@
 @media screen and (min-width: 240px) {
   .video-controls {
     display: flex;
+    justify-content: space-around;
   }
 }
 
