@@ -49,6 +49,7 @@ body {
 }
 
 #sites-gallery {
+    @extend %reset-list;
     figure .cta {
         padding: 0.5rem 3rem;
         font-size: inherit;
