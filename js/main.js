@@ -11,6 +11,7 @@ const inputs = document.querySelectorAll("input");
 const liTemp = document.querySelector("#showcase-template");
 const gallery = document.querySelector("#sites-gallery");
 
+// backup
 const projInfo = [
     {
         title: 'Squeezit Street Juice',
@@ -22,18 +23,28 @@ const projInfo = [
         desc: 'This project is the pinnacle of my JavaScript skills. See how I transform my knack for logic into an app full of catchy sounds',
         img: 'images/pirate-music-mixer.png'
     },
-    {
-        title: 'To Do List',
-        desc: 'To Do List app with draggable items sorted into past, present and future tasks. Leveraging event propagation is essential.',
-        img: 'images/todo-list.png'
-    },
-    {
-        title: 'Video Player',
-        desc: 'Why need YouTube to host my videos while I already have a fully customized video player? Powered by my CSS and JavaScript knowledge alone',
-        img: 'images/video-player.png'
-    },
 
 ];
+
+async function loadData() {
+    try {
+      const responseProjs = await fetch("https://api.jsonbin.io/v3/b/6b17661375de94618d4ab9cf");
+      projs = await responseProjs.json();
+
+
+      console.log(projs.record);
+
+      loadProjInfo(projs.record);
+
+    } catch(error) {
+        console.log(error);
+        loadProjInfo(projInfo);
+    }
+}
+
+loadData();
+
+
 
 function toggleMobileMenu() {
     console.log("fired");
@@ -71,7 +82,6 @@ function loadProjInfo(record) {
     }); 
 }
 
-loadProjInfo(projInfo);
 
 
 
