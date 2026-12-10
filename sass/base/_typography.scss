@@ -39,22 +39,21 @@ body {
 }
 
 
-.title {
-    @extend h2;
-    text-transform: uppercase;
-    margin-top: 0.5rem;
+hgroup {
+    color: A.$red;
 
-    span{
-        display: block;
+    h2, .title {
+        @extend h2;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-top: 0.5rem;        
+    }
 
-        &:first-child {
-            font-size: 1rem;
-            font-style: normal;
-            font-weight: 300;
-            text-transform: none;
-            margin-top: 0.5rem;
-            line-height: 1.06em;        
-        }
+    p{
+        font-size: 1rem;
+        font-weight: 300;
+        margin-top: 0.5rem;
+        line-height: 1.06em;        
     }
 }
 
@@ -113,9 +112,9 @@ i, .text-i {
 }
 
 @media screen and (min-width: 768px) {
-    .title {
-        span:nth-child(2) {
-            margin-left: 5rem;
+    hgroup {
+        p + h2 {
+            margin-left: 3%;
         }
     }
 }
