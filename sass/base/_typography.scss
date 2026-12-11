@@ -6,7 +6,6 @@ html {
 }
 
 h2 {
-    width: fit-content;
     font-size: 2rem;
     font-style: italic;
     font-weight: 600;
@@ -15,14 +14,12 @@ h2 {
 
 
 h3 {
-    width: fit-content;
     font-size: 1.5rem;
     font-weight: 400;
     color: A.$red;
 }
 
 h4 {
-    width: fit-content;
     font-size: 1.25rem;
     font-weight: 600;
 }
@@ -49,7 +46,7 @@ hgroup {
         margin-top: 0.5rem;        
     }
 
-    p{
+    p, .subt {
         font-size: 1rem;
         font-weight: 300;
         margin-top: 0.5rem;
