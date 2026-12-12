@@ -46,13 +46,14 @@
 }
 
 @mixin grid-con(
-    $cols: 4, 
-    $gap: 16px, 
-    $width: 1fr,
+    $cols: auto-fit, 
+    $gap: 5%,
+    $min-w: 0,
+    $max-w: 1fr,
 ) {
     display: grid;
-    grid-template-columns: repeat($cols, $width);
-    grid-auto-columns: $width;
+    grid-template-columns: repeat($cols, minmax($min-w, $max-w));
+    justify-content: space-between;
     column-gap: $gap;
     grid-auto-flow: column;
 }
