@@ -179,6 +179,7 @@
 %abs-center {
     @extend %abs-position;
     place-self: center;
+    inset: 0;
 }
 
 %img-con {
