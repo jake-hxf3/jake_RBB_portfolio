@@ -28,13 +28,15 @@ const projInfo = [
 
 async function loadData() {
     try {
-      const responseProjs = await fetch("https://api.jsonbin.io/v3/b/6b17661375de94618d4ab9cf");
+      const responseProjs = await fetch("https//api.jsonbin.io/v3/b/6b17661375de94618d4ab9cf");
       projs = await responseProjs.json();
 
+        if (!responseProjs.ok) {
+            throw new Error(`Response status: ${response.status}`);
+        }
 
-      console.log(projs.record);
-
-      loadProjInfo(projs.record);
+        console.log(projs.record);
+        loadProjInfo(projs.record);
 
     } catch(error) {
         console.log(error);
