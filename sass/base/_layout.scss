@@ -24,6 +24,10 @@ $cut: calc(100dvw * tan($slant) + 30px);
 
     //background-color: rgb(0, 38, 38);
 
+    &.underlay {
+        height: calc($cut + 100dvh);
+    }
+
     .wrapper {
         width: 100%;
         min-height: max-content;
