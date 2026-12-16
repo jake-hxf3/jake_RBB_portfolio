@@ -1,3 +1,5 @@
+@use '../abstracts' as A;
+
 .custom-video {
     margin-block: 1rem;
     position: relative;
@@ -6,7 +8,7 @@
 }
 
 .custom-video video::cue {
-  background-color: red;
+  background-color: A.$red;
 }
 
 
@@ -46,12 +48,12 @@
 }
 
 .video-controls button:focus-visible, .video-range:focus-visible {
-  outline: 2px solid white;
+  outline: 2px solid A.$white;
   outline-offset: 1px;
 }
 
 .player-icon {
-    color: red;
+    color: A.$red;
     width: 2rem;
     height: 2rem;
     cursor: pointer;
@@ -59,7 +61,7 @@
 }
 
 .player-icon:hover {
-  color: #ff6868;
+  color: A.$palered;
 }
 
 .stop {
@@ -82,7 +84,7 @@
 
 
 .videotext {
-  color: white;
+  color: A.$white;
   font-size: 1rem;
   font-family: Arial, Helvetica, sans-serif;
   margin-right: 1%;
@@ -106,7 +108,7 @@
 /******** Chrome, Safari, Opera and Edge Chromium styles ********/
 /* slider track */
 .video-range::-webkit-slider-runnable-track {
-  background-color: #187bec;
+  background-color: A.$blue;
   border-radius: 0.5rem;
   height: 0.5rem;
 }
@@ -115,18 +117,18 @@
 .video-range::-webkit-slider-thumb {
   -webkit-appearance: none; /* Override default look */
   appearance: none;
-  background-color: red;
+  background-color: A.$red;
   transition: 0.2s all linear;
 }
 
 
 
 .video-range::-webkit-slider-thumb:hover {
-  background-color: #f93f3f;
+  background-color: A.$palered;
 }
 
 .video-range:focus-visible::-webkit-slider-thumb {
-  outline: 2px solid white;
+  outline: 2px solid A.$white;
   outline-offset: 0.125rem;
 } 
 
@@ -162,7 +164,7 @@
 
 
 #timeseek::-webkit-slider-thumb {
-  border: #8fc3fe 3px solid;
+  border: A.$paleblue 3px solid;
   margin-top: -6px;
   border-radius: 50%;
   height: 1.5rem;
@@ -170,31 +172,31 @@
 }
 
 #timeseek:not(:hover)::-webkit-slider-thumb {
-  border: #8fc3fe 3px solid;
+  border: A.$paleblue 3px solid;
   background-color: transparent;
 }
 
 /*********** Firefox styles ***********/
 /* slider track */
 .video-range::-moz-range-track {
-  background-color: #187bec;
+  background-color: A.$blue;
   border-radius: 0.5rem;
   height: 0.5rem;
 }
 
 /* slider thumb */
 .video-range::-moz-range-thumb {
-  background-color: red;
+  background-color: A.$red;
   border: none; /*Removes extra border that FF applies*/
 }
 
 .video-range::-moz-range-thumb:hover {
   transition: 0.2s all linear;
-  background-color: #f93f3f;
+  background-color: A.$palered;
 }
 
 .video-range:focus::-moz-range-thumb{
-  outline: 2px solid white;
+  outline: 2px solid A.$white;
   outline-offset: 0.125rem;
 }
 
@@ -205,14 +207,14 @@
 }
 
 #timeseek::-moz-range-thumb {
-  border: #8fc3fe 3px solid;
+  border: A.$paleblue 3px solid;
   border-radius: 50%;
   height: 1.5rem;
   width: 1.5rem;
 }
 
 #timeseek:not(:hover)::-moz-range-thumb {
-  border: #8fc3fe 3px solid;
+  border: A.$paleblue 3px solid;
   background-color: transparent;
 }
 
